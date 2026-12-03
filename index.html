@@ -391,7 +391,7 @@
   </div>
 
   <footer class="foot">
-    TANISHA DRESSES · বেথুয়াডহরী স্টেশন পাড়া, নদীয়া · v36 FLEXIBLE RATES & ENGLISH DIGITS · কাট-অফ নিয়ম: 21/11/2026 পর্যন্ত পুরনো হিসাব, 22/11/2026 থেকে নতুন হিসাব
+    TANISHA DRESSES · বেথুয়াডহরী স্টেশন পাড়া, নদীয়া · v37 AUTO-AUDIT & SMART PDF SYNC · কাট-অফ নিয়ম: 21/11/2026 পর্যন্ত পুরনো হিসাব, 22/11/2026 থেকে নতুন হিসাব
   </footer>
 
   <div id="modalRoot"></div>
@@ -904,8 +904,10 @@
               <button class="btn small gold" onclick="downloadRealExcel()">📗 Excel</button>
             </div>
           </div>
-          <div class="notice info">
-            <b>অবস্থা:</b> 21/11/2026-এর পর এখনো <b>নতুন মাল কাটিং ও সেলাই শুরু করা হয়নি</b> (নতুন কাটিং/সেলাই = 0 pcs)। কাজ শুরু হলে আপনি এন্ট্রি করলেই মজুরি, 1 ডজনে 1 রিল সুতো ও মোট খরচ অটোমেটিক যুক্ত হবে।
+          <div class="notice ${r.cutActiveReturned === 0 && r.sewActiveIssued === 0 ? 'info' : 'ok'}">
+            ${r.cutActiveReturned === 0 && r.sewActiveIssued === 0
+              ? '<b>অবস্থা:</b> 21/11/2026-এর পর এখনো <b>নতুন মাল কাটিং ও সেলাই শুরু করা হয়নি</b> (নতুন কাটিং/সেলাই = 0 pcs)। কাজ শুরু হলে আপনি এন্ট্রি করলেই মজুরি, 1 ডজনে 1 রিল সুতো ও মোট খরচ অটোমেটিক যুক্ত হবে।'
+              : `<b>লাইভ অবস্থা (&gt; 21/11/2026):</b> নতুন কাটিং রেডি <b>${r.cutActiveReturned} pcs</b> · সেলাইয়ে দেওয়া <b>${r.sewActiveIssued} pcs</b> · নতুন সেলাই রেডি <b>${r.sewActiveReturned} pcs</b> · ঘরে কাটা কাপড় <b>${r.cutActiveReturned - r.sewActiveIssued} pcs</b>।`}
           </div>
           <div class="table-wrap">
             <table>
@@ -1379,9 +1381,18 @@
       return { checks, errorCount };
     }
 
+    async function handleKhataBookFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      for (const f of files) {
+        await handleKhataBookFile(f);
+      }
+    }
+    window.handleKhataBookFiles = handleKhataBookFiles;
+
     async function handleKhataBookFile(file) {
       if (!file) return;
-      toast('খাতাবুক ফাইল পড়া হচ্ছে...');
+      toast(`পড়া হচ্ছে: ${file.name}...`);
       let extractedText = '';
       try {
         if (file.name.toLowerCase().endsWith('.pdf') && typeof pdfjsLib !== 'undefined') {
@@ -1402,14 +1413,125 @@
       }
     }
 
+    function ensureMonthlyAuditRecord(monthKey) {
+      state.monthlyKhatabookAudits = state.monthlyKhatabookAudits || [];
+      let rec = state.monthlyKhatabookAudits.find(x => x.month === monthKey);
+      if (!rec) {
+        const last = state.monthlyKhatabookAudits[state.monthlyKhatabookAudits.length - 1];
+        rec = {
+          id: 'MA_' + monthKey.replace(/[^0-9]/g, ''),
+          month: monthKey,
+          openingReadyPcs: last ? Number(last.kbClosingReadyPcs || 602) : 602,
+          kbNewStockAdded: 0,
+          kbSoldPcs: 0,
+          kbSalesRevenue: 0,
+          kbSoldCogs: 0,
+          kbClosingReadyPcs: last ? Number(last.kbClosingReadyPcs || 602) : 602,
+          note: ''
+        };
+        state.monthlyKhatabookAudits.push(rec);
+      }
+      return rec;
+    }
+
+    function parseNumStr(s) {
+      return parseFloat(String(s || '0').replace(/,/g, '').trim()) || 0;
+    }
+
     function analyzeKhataBookText(text, sourceName = 'Pasted KhataBook Data') {
-      const clean = String(text || '').replace(/\s+/g, ' ');
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
       if (clean.length < 15) {
         toast('ফাইলে কোনো লেখা পাওয়া যায়নি।');
         return;
       }
       const findings = [];
       let diffFound = false;
+      const audits = state.monthlyKhatabookAudits || [];
+      const activeMonth = (audits[audits.length - 1]?.month) || getTodayStr().slice(0, 7);
+      const ma = ensureMonthlyAuditRecord(activeMonth);
+
+      // 1) Detect KhataBook Inventory Summary PDF
+      const invRowRe = /([A-Za-z0-9\/\-\.\s]{2,50}?)\s+(\d+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)/g;
+      const isInvReport = /inventory-summary|DELUXE\s+GOLD|PREMIUM\s+78|FREND\s+42/i.test(sourceName + ' ' + clean);
+      if (isInvReport) {
+        let readySayaQty = 0;
+        let rawClothQty = 0;
+        let totalSellVal = 0;
+        let totalCostVal = 0;
+        const zeroRateItems = [];
+        let m;
+        while ((m = invRowRe.exec(clean)) !== null) {
+          const itemName = m[1].replace(/^(?:\d{4}|ওপর\)|উপর\)|মূল্য\))\s*/i, '').trim();
+          const qty = parseFloat(m[2]) || 0;
+          const sellRate = parseNumStr(m[3]);
+          const sellVal = parseNumStr(m[4]);
+          const costVal = parseNumStr(m[5]);
+          if (!itemName || qty <= 0) continue;
+          totalSellVal += sellVal;
+          totalCostVal += costVal;
+          if (/SAYA|WHITE/i.test(itemName)) {
+            readySayaQty += qty;
+            if (sellRate === 0 && costVal === 0) zeroRateItems.push(`${itemName} (${qty} pcs)`);
+          } else {
+            rawClothQty += qty;
+          }
+        }
+        if (readySayaQty > 0) {
+          ma.kbClosingReadyPcs = readySayaQty;
+          ma.note = `অটো-আপডেট (${sourceName}): রেডি সায়া ${readySayaQty} pcs, ক্রয়মূল্য ${money(totalCostVal)}, বিক্রয়মূল্য ${money(totalSellVal)}`;
+          findings.push(`খাতাবুক ইনভেন্টরি অটো-আপডেট: মোট রেডি সায়া স্টক ${readySayaQty} pcs (ক্রয়মূল্য ${money(totalCostVal)}, বিক্রয়মূল্য ${money(totalSellVal)})।`);
+          if (rawClothQty > 0) findings.push(`কাঁচা কাপড়/অন্যান্য আইটেম (V. GOLD ইত্যাদি): ${rawClothQty}।`);
+          if (zeroRateItems.length) findings.push(`রেট বসানো বাকি (কাটিং চলমান): ${zeroRateItems.join(', ')}।`);
+        }
+      }
+
+      // 2) Detect KhataBook Sales Report PDF
+      const isSaleReport = /Sales\s+Report|SALE_INVO|Sale_Report/i.test(sourceName + ' ' + clean);
+      if (isSaleReport) {
+        const monMap = { Jan:'01', Feb:'02', Mar:'03', Apr:'04', May:'05', Jun:'06', Jul:'07', Aug:'08', Sep:'09', Oct:'10', Nov:'11', Dec:'12' };
+        const invBlockRe = /(\d+)\s+(\d{2})\s+([A-Za-z]{3})\s+(\d{2})\s+(\d+)\s+(.*?)\s+SALE_INVO\s*ICE\s*-\s*(CASH|UNPAID|ONLINE)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)[\s\S]*?Total\s+([\d.]+)\s+₹\s*[\d,\.]+\s+₹\s*([\d,]+(?:\.\d+)?)/g;
+        let m;
+        let monthQty = 0, monthRev = 0, monthRec = 0, monthBal = 0, monthBills = 0;
+        let totalQtyAll = 0, totalRevAll = 0, totalBalAll = 0;
+        let pintuCustBal = 0;
+        while ((m = invBlockRe.exec(clean)) !== null) {
+          const dd = m[2], mon = monMap[m[3]] || '01', yy = '20' + m[4];
+          const ym = `${yy}-${mon}`;
+          const party = m[6].replace(/\s+/g, ' ').trim();
+          const invTot = parseNumStr(m[8]);
+          const invRec = parseNumStr(m[9]);
+          const invBal = parseNumStr(m[10]);
+          const invQty = parseFloat(m[11]) || 0;
+          totalQtyAll += invQty;
+          totalRevAll += invTot;
+          totalBalAll += invBal;
+          if (/PINTU\s+SAHA/i.test(party)) pintuCustBal += invBal;
+          if (ym === activeMonth) {
+            monthBills++;
+            monthQty += invQty;
+            monthRev += invTot;
+            monthRec += invRec;
+            monthBal += invBal;
+          }
+        }
+        if (totalQtyAll > 0) {
+          ma.kbSoldPcs = monthQty;
+          ma.kbSalesRevenue = Number(monthRev.toFixed(2));
+          if (!ma.kbSoldCogs || Number(ma.kbSoldCogs) === 0) {
+            ma.kbSoldCogs = Number((monthQty * 118.5).toFixed(2));
+          }
+          state.customerDues = state.customerDues || [];
+          if (state.customerDues[0]) {
+            state.customerDues[0].amount = Number(totalBalAll.toFixed(2));
+            state.customerDues[0].note = `অটো-আপডেট (${sourceName}) — মোট ${totalQtyAll} pcs বিক্রির বকেয়া`;
+          }
+          findings.push(`সেলস রিপোর্ট অটো-আপডেট (${activeMonth}): ${monthBills}টি বিলে বিক্রি ${monthQty} pcs (${money(monthRev)}, জমা ${money(monthRec)}, বাকি ${money(monthBal)})।`);
+          findings.push(`পুরো রিপোর্টে মোট বিক্রি: ${totalQtyAll} pcs (${money(totalRevAll)}), বাজারে মোট বকেয়া: ${money(totalBalAll)}।`);
+          if (pintuCustBal > 0) findings.push(`নোট: কাস্টমার হিসেবে PINTU SAHA-র দোকানের মালের বকেয়া ${money(pintuCustBal)} (এটি কারিগর মজুরি লেজার থেকে আলাদা)।`);
+        }
+      }
+
+      // 3) Gayatri Textile check
       const gayatri = mahajanStats('MAH_GAYATRI');
       if (/gayatri/i.test(clean)) {
         const nums = [...clean.matchAll(/₹?\s*([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?)/g)]
@@ -1422,17 +1544,21 @@
           findings.push(`খাতাবুক ফাইলে গায়ত্রী টেক্সটাইলের অঙ্ক (${nums.slice(0,4).map(money).join(', ')}) অ্যাপের বকেয়া (${money(gayatri.netDue)}) থেকে আলাদা।`);
         }
       }
+
+      // 4) Karigar name check (skip Pintu if already identified as Sale Report customer)
       for (const k of state.karigars) {
         const shortName = k.name.split('(')[0].trim();
+        if (isSaleReport && /pintu/i.test(shortName)) continue;
         const re = new RegExp(shortName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
         if (re.test(clean)) {
           const st = karigarStats(k.id);
           findings.push(`${shortName} পাওয়া গেছে (অ্যাপের নিট ব্যালেন্স: ${money(st.netBalance)})।`);
         }
       }
+
       if (findings.length === 0) findings.push(`ফাইলটি পড়া হয়েছে (${clean.length} অক্ষর)।`);
       state.khataAuditBaseline.lastUploadedAudit = { fileName: sourceName, checkedAt: new Date().toLocaleString('en-IN'), diffFound, summary: findings.join(' ') };
-      saveState(); render(); toast('খাতাবুক অডিট সম্পন্ন হয়েছে!');
+      saveState(); render(); toast('খাতাবুক PDF থেকে সব হিসাব অটো-আপডেট হয়েছে!');
     }
 
     function getCloudCfg() {
@@ -2221,7 +2347,7 @@
           <div class="field-grid">
             <div class="field">
               <label>খাতাবুক PDF বা ফাইল বেছে নিন</label>
-              <input type="file" accept=".pdf,.txt,.csv,.json" onchange="handleKhataBookFile(this.files[0])">
+              <input type="file" accept=".pdf,.txt,.csv,.json" multiple onchange="handleKhataBookFiles(this.files)">
             </div>
             <div class="field">
               <label>অথবা খাতাবুকের লেখা এখানে পেস্ট করে অডিট চাপুন</label>
@@ -2360,7 +2486,31 @@
       }
       state.fabricStock.thanCount = Number(state.fabricStock.thanCount || 0) + parseInt(fd.get('thanCount') || 0, 10);
       state.fabricStock.thanMeters = Number(state.fabricStock.thanMeters || 0) + parseFloat(fd.get('meters') || 0);
-      saveState(); closeModal(); render(); toast('মহাজন ক্রয় ও ঘরের কাপড় স্টক আপডেট হয়েছে!');
+      state.fabricBatches = state.fabricBatches || [];
+      const pMode = fd.get('mode');
+      const pQty = parseFloat(fd.get('qty') || 0);
+      const pMeters = parseFloat(fd.get('meters') || 0);
+      const pThans = parseInt(fd.get('thanCount') || 0, 10);
+      const pRate = parseFloat(fd.get('rate') || 0);
+      const pTotal = parseFloat(fd.get('total') || 0);
+      if (pTotal > 0) {
+        state.fabricBatches.push({
+          id: 'FAB_' + Date.now(),
+          date: fd.get('date'),
+          name: fd.get('desc') || fd.get('billNo'),
+          kind: pMode === 'sack' ? 'bale' : 'than',
+          thans: pThans,
+          meters: pMeters || (pMode === 'than' ? pQty : 0),
+          kg: pMode === 'sack' ? pQty : 0,
+          actualRate: pRate || (pMeters > 0 ? (pTotal / pMeters) : (pQty > 0 ? (pTotal / pQty) : 0)),
+          stdRate: pMode === 'sack' ? (pRate || 488.88) : 61.00,
+          targetQuality: pMode === 'sack' ? 'মিক্সড (5 কোয়ালিটি)' : 'SUPER DELUXE (8052) — 42',
+          totalCost: pTotal,
+          status: 'কাটিং হয়নি',
+          note: `ক্রয় বিল ${fd.get('billNo')} থেকে অটো-যুক্ত`
+        });
+      }
+      saveState(); closeModal(); render(); toast('মহাজন ক্রয়, কাপড় ব্যাচ ও ঘরের স্টক অটো-আপডেট হয়েছে!');
     };
 
     window.openMahajanPayModal = () => {
@@ -3009,7 +3159,7 @@
     };
 
     window.openUserGuideModal = () => {
-      openModal('TANISHA DRESSES (v36 FLEXIBLE RATES & ENGLISH DIGITS) — কোথায় কীভাবে কী করবেন', `
+      openModal('TANISHA DRESSES (v37 AUTO-AUDIT & SMART PDF SYNC) — কোথায় কীভাবে কী করবেন', `
         <ul class="detail-list">
           <li><b>1. ড্যাশবোর্ড:</b> মহাজনের নিট বকেয়া, পিন্টু সাহার হিসাব, সব মালের লাভ-লস, ক্যাশ/ব্যাংক/UPI নিট, কাস্টমার বকেয়া এবং 21/11/2026-এর পরের অটোমেটিক ফ্যাক্টরি হিসাব এক জায়গায় দেখা যায়।</li>
           <li><b>2. 48 কালার চার্ট (ডিপ ও লাইট):</b> ড্যাশবোর্ডের নিচে 48টি রঙের নমুনা ও নাম দেওয়া আছে। <b>সব (48)</b>, <b>ডিপ (24)</b> বা <b>লাইট (24)</b> চাপুন; রঙের পাশের <b>+ পিস</b> বা <b>+ রঙের পিস এন্ট্রি করুন</b> চেপে শুধু <b>38</b> বা <b>42</b> সাইজ ও <b>কতো পিস</b> দিন। পিস ও ডজন অটোমেটিক যোগ হবে।</li>
@@ -3018,7 +3168,7 @@
           <li><b>5. 5 কোয়ালিটি (₹61/₹55/₹49), মাল্টি-ফ্যাব্রিক ব্যাচ ও 80 কেজি বেল:</b> সব মালের লাভ-লস ট্যাবে 3টি স্ট্যান্ডার্ড কাপড়ের দর, মজুরি-বৃদ্ধি সিমুলেটর (+₹6 থেকে +₹24/ডজন), যেকোনো কাপড়ের ব্যাচ ও বাফার ফান্ড এবং 80 কেজি FRIEND বেলের 5-কোয়ালিটি হিসাব একসাথে পাবেন।</li>
           <li><b>6. মাসিক 4-লক খাতাবুক অডিট:</b> খাতাবুক অডিট ট্যাবে প্রতি মাসের শেষে ক্লোজিং স্টক ও বিক্রি বসালেই কাটিং, সেলাই ও খাতাবুকের 602 পিস ওপেনিং স্টকের সাথে অটোমেটিক মিলিয়ে দেবে।</li>
           <li><b>7. ধূপকাঠি ও ব্যাকআপ:</b> সায়া, নাইটি, কুর্তি, বিছানার চাদর ও ধূপকাঠি (SAHELI, DREAM FLOWER, INDIA ROCK, বক্রকুন্ড, ভক্তিদাম)-এর কেনা ও বিক্রি লিখলে নিট লাভ-লস হিসাব হবে। নিচে 80 কেজি বস্তা ক্যালকুলেটর রয়েছে।</li>
-          <li><b>6. খাতাবুক অডিট ও ব্যাকআপ:</b> খাতাবুকের রিপোর্ট ফাইল বা লেখা পেস্ট করে মিলিয়ে নিন, আর <b>সেটিংস ও ব্যাকআপ</b> থেকে নিয়মিত <b>JSON ব্যাকআপ</b> সেভ রাখুন।</li>
+          <li><b>8. খাতাবুক অডিট ও ব্যাকআপ:</b> খাতাবুকের রিপোর্ট ফাইল বা লেখা পেস্ট করে মিলিয়ে নিন, আর <b>সেটিংস ও ব্যাকআপ</b> থেকে নিয়মিত <b>JSON ব্যাকআপ</b> সেভ রাখুন।</li>
         </ul>
       `);
     };
@@ -3681,7 +3831,7 @@
         <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
             <div>
-              <h3 style="margin:0">মাসিক 4-লক খাতাবুক বনাম তানিশা অ্যাপ অডিট (${esc(latest.month)} — v34)</h3>
+              <h3 style="margin:0">মাসিক 4-লক খাতাবুক বনাম তানিশা অ্যাপ অডিট (${esc(latest.month)} — v37 অটো)</h3>
               <div class="sub">প্রতি মাসে কাটিং → সেলাই → খাতাবুক রেডি স্টক → আসল নিট লাভ এক ক্লিকে মিলিয়ে নিন</div>
             </div>
             <div class="btn-group no-print">
