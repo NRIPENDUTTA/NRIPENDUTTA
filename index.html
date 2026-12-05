@@ -439,7 +439,7 @@
           name: 'GAYATRI TEXTILE',
           phone: '9163407511',
           address: 'Kolkata 700007 · GSTIN: 29CSMPP6766Q1ZC',
-          openingDue: -31016.00,
+          openingDue: -31022.00,
           note: 'আগের সব বিল কম্পলিট — এখন শুধু 16/11/26 তারিখের বিল ₹41,702 বাকি'
         },
         { id: 'MAH_JAGANNATH', name: 'JAGANNATH BANWARILAL TEXOFABS PVT LTD', phone: '8334900051', address: 'Kolkata', openingDue: 0 },
@@ -461,7 +461,7 @@
         { id: 'PUR_05', date: '2026-11-16', mahajanId: 'MAH_GAYATRI', billNo: 'PUR-0005', mode: 'sack', desc: '80 কেজি (₹38,960+₹150=₹39,110) ও 24×2 গজাল 48 মি. @₹54 (₹2,592) — 16/11/26 বিল', qty: 80, rate: 487, thanCount: 2, meters: 48, total: 41702 }
       ],
       mahajanPayments: [
-        { id: 'MP_01', date: '2026-04-12', mahajanId: 'MAH_GAYATRI', method: 'Bank', amount: 8096, note: 'App Master Entry (Notebook had ₹8,090; ₹6 audit note)' },
+        { id: 'MP_01', date: '2026-04-12', mahajanId: 'MAH_GAYATRI', method: 'Bank', amount: 8090, note: 'খাতার সাথে মিলিয়ে ₹8,090 (12/04/26)' },
         { id: 'MP_02', date: '2026-04-21', mahajanId: 'MAH_GAYATRI', method: 'Bank', amount: 10000, note: '' },
         { id: 'MP_03', date: '2026-04-24', mahajanId: 'MAH_GAYATRI', method: 'Bank', amount: 10000, note: '' },
         { id: 'MP_04', date: '2026-05-15', mahajanId: 'MAH_GAYATRI', method: 'Bank', amount: 10000, note: '' },
@@ -516,10 +516,10 @@
       ],
       khataAuditBaseline: {
         asOf: '2026-11-21',
-        customerReceivable: 140694.10,
+        customerReceivable: 147952.16,
         supplierKarigarPayable: 1845.00,
         gayatriPurchaseTotal: 200814.00,
-        gayatriPaymentTotal: 128096.00,
+        gayatriPaymentTotal: 128090.00,
         gayatriNetDue: 41702.00,
         lastUploadedAudit: null
       },
@@ -535,12 +535,35 @@
         { id: 'CB_02', date: '2026-11-19', type: 'out', mode: 'Cash', desc: 'Factory Expense (Active App)', amount: 150 }
       ],
       customerDues: [
-        { id: 'CD_01', name: 'খাতাবুক কাস্টমার ক্লোজিং (21/11/26)', phone: '', note: 'খাতাবুকের মূল কাস্টমার বকেয়া রেফারেন্স', amount: 140694.10, settled: false }
+        { id: 'CD_01', name: 'খাতাবুক কাস্টমার ক্লোজিং (04/12/26)', phone: '', note: 'খাতাবুকের 29 জন কাস্টমারের মোট পাওনা', amount: 147952.16, settled: false }
       ],
       colorStock: [
         { id: 'CLR_38', size: '38', totalColors: 48, note: '38 ইঞ্চি ফ্রি-সাইজ পিওর কটন সায়া (ডিপ ও লাইট মিলিয়ে প্রায় 48টি রঙ)' },
         { id: 'CLR_42', size: '42', totalColors: 48, note: '42 ইঞ্চি ফ্রি-সাইজ পিওর কটন সায়া (ডিপ ও লাইট মিলিয়ে প্রায় 48টি রঙ)' }
       ],
+      opening16Apr2026: {
+        date: '2026-04-16',
+        stockReady: 63030,
+        marketDue: 124493,
+        sayaSewing: 17664,
+        thanStockTotal: 51132,
+        pintuAdvance: 6877,
+        totalAssets: 263196,
+        gayatriDue: 29360,
+        dipaDue: 45,
+        ritaDue: 2040,
+        totalLiabilities: 31445,
+        netCapital: 231751,
+        periodCashIn: 191872.10,
+        periodSupplierPaid: 164303.00,
+        periodDailyExp: 2222.00,
+        preNovPolyDelivery: 0,
+        closingReadyCost: 68335.84,
+        closingRawStock: 46910.00,
+        closingPintuAdv: 5086.00,
+        closingKarigarDue: 2004.00,
+        cashInHandNow: 16178.00
+      },
       monthlyTargets: {
         monthlyFixedExpense: 13000,
         note: 'মাসিক ডেলিভারি, ভাড়া ও অন্যান্য স্থায়ী খরচের তুলনা'
@@ -657,6 +680,7 @@
           ...parsed,
           sackBatchCalc: { ...INITIAL_DATA.sackBatchCalc, ...(parsed.sackBatchCalc || {}) },
           pintuOldSettlement: { ...INITIAL_DATA.pintuOldSettlement, ...(parsed.pintuOldSettlement || {}) },
+          opening16Apr2026: { ...INITIAL_DATA.opening16Apr2026, ...(parsed.opening16Apr2026 || {}) },
           sewingRule: { ...INITIAL_DATA.sewingRule, ...(parsed.sewingRule || {}) },
           baleQualitySplit: { ...INITIAL_DATA.baleQualitySplit, ...(parsed.baleQualitySplit || {}) },
           qualityCostMaster: (parsed.qualityCostMaster && parsed.qualityCostMaster.length) ? parsed.qualityCostMaster : JSON.parse(JSON.stringify(INITIAL_DATA.qualityCostMaster)),
@@ -667,6 +691,39 @@
       } catch (e) {
         return JSON.parse(JSON.stringify(INITIAL_DATA));
       }
+    }
+
+    function syncFabricStockFromBatches() {
+      const batches = state.fabricBatches || [];
+      let beltKg = 0, beltCount = 0, thanCount = 0, thanMeters = 0;
+      for (const b of batches) {
+        if (b.kind === 'bale') {
+          beltKg += Number(b.kg || 0);
+          if (Number(b.kg || 0) > 0) beltCount++;
+        } else {
+          thanCount += Number(b.thans || 0);
+          thanMeters += Number(b.meters || 0);
+        }
+      }
+      state.fabricStock = {
+        ...(state.fabricStock || {}),
+        beltKg: Number(beltKg.toFixed(2)),
+        beltCount,
+        thanCount,
+        thanMeters: Number(thanMeters.toFixed(2))
+      };
+    }
+
+    function syncCashLinkedEntry(refId, shouldInclude, entryData) {
+      state.cashEntries = state.cashEntries || [];
+      const idx = state.cashEntries.findIndex(c => c.refId === refId);
+      if (!shouldInclude || Number(entryData.amount || 0) <= 0) {
+        if (idx !== -1) state.cashEntries.splice(idx, 1);
+        return;
+      }
+      const obj = { id: idx !== -1 ? state.cashEntries[idx].id : ('CB_' + Date.now() + '_' + Math.floor(Math.random()*1000)), refId, ...entryData };
+      if (idx !== -1) state.cashEntries[idx] = obj;
+      else state.cashEntries.push(obj);
     }
 
     function saveState(skipCloud = false) {
@@ -1058,7 +1115,18 @@
       p.meters = parseFloat(fd.get('meters') || 0);
       p.total = parseFloat(fd.get('total') || 0);
       p.desc = fd.get('desc') || '';
-      saveState(); closeModal(); render(); toast('মহাজন ক্রয় বিল কারেকশন সেভ হয়েছে!');
+      const linkedBatch = (state.fabricBatches || []).find(b => b.purchaseId === p.id);
+      if (linkedBatch) {
+        linkedBatch.date = p.date;
+        linkedBatch.name = p.desc || p.billNo;
+        linkedBatch.thans = p.thanCount;
+        linkedBatch.meters = p.meters;
+        linkedBatch.kg = p.mode === 'sack' ? p.qty : 0;
+        linkedBatch.actualRate = p.rate || linkedBatch.actualRate;
+        linkedBatch.totalCost = p.total;
+        syncFabricStockFromBatches();
+      }
+      saveState(); closeModal(); render(); toast('মহাজন ক্রয় বিল, স্টক ও ব্যাচ কারেকশন সেভ হয়েছে!');
     };
 
     window.saveEditMahajanPay = (e, id) => {
@@ -1478,6 +1546,7 @@
         }
         if (readySayaQty > 0) {
           ma.kbClosingReadyPcs = readySayaQty;
+          if (state.opening16Apr2026 && totalCostVal > 0) state.opening16Apr2026.closingReadyCost = Number(totalCostVal.toFixed(2));
           ma.note = `অটো-আপডেট (${sourceName}): রেডি সায়া ${readySayaQty} pcs, ক্রয়মূল্য ${money(totalCostVal)}, বিক্রয়মূল্য ${money(totalSellVal)}`;
           findings.push(`খাতাবুক ইনভেন্টরি অটো-আপডেট: মোট রেডি সায়া স্টক ${readySayaQty} pcs (ক্রয়মূল্য ${money(totalCostVal)}, বিক্রয়মূল্য ${money(totalSellVal)})।`);
           if (rawClothQty > 0) findings.push(`কাঁচা কাপড়/অন্যান্য আইটেম (V. GOLD ইত্যাদি): ${rawClothQty}।`);
@@ -1489,7 +1558,7 @@
       const isSaleReport = /Sales\s+Report|SALE_INVO|Sale_Report/i.test(sourceName + ' ' + clean);
       if (isSaleReport) {
         const monMap = { Jan:'01', Feb:'02', Mar:'03', Apr:'04', May:'05', Jun:'06', Jul:'07', Aug:'08', Sep:'09', Oct:'10', Nov:'11', Dec:'12' };
-        const invBlockRe = /(\d+)\s+(\d{2})\s+([A-Za-z]{3})\s+(\d{2})\s+(\d+)\s+(.*?)\s+SALE_INVO\s*ICE\s*-\s*(CASH|UNPAID|ONLINE)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)[\s\S]*?Total\s+([\d.]+)\s+₹\s*[\d,\.]+\s+₹\s*([\d,]+(?:\.\d+)?)/g;
+        const invBlockRe = /(\d+)\s+(\d{2})\s+([A-Za-z]{3})\s+(\d{2})\s+(\d+)\s+(.*?)\s+(?:SALE_INVO\s*ICE|INVOICE)\s*-\s*([A-Z]+)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)\s+₹\s*([\d,]+(?:\.\d+)?)[\s\S]*?Total\s+([\d.]+)\s+₹\s*[\d,\.]+\s+₹\s*([\d,]+(?:\.\d+)?)/g;
         let m;
         let monthQty = 0, monthRev = 0, monthRec = 0, monthBal = 0, monthBills = 0;
         let totalQtyAll = 0, totalRevAll = 0, totalBalAll = 0;
@@ -1517,9 +1586,11 @@
         if (totalQtyAll > 0) {
           ma.kbSoldPcs = monthQty;
           ma.kbSalesRevenue = Number(monthRev.toFixed(2));
-          if (!ma.kbSoldCogs || Number(ma.kbSoldCogs) === 0) {
-            ma.kbSoldCogs = Number((monthQty * 118.5).toFixed(2));
-          }
+          const qm = state.qualityCostMaster || [];
+          const qQty = qm.reduce((s, q) => s + Number(q.kbOpeningQty || 0), 0);
+          const qVal = qm.reduce((s, q) => s + Number(q.kbOpeningCostVal || 0), 0);
+          const avgUnitCost = qQty > 0 ? (qVal / qQty) : 123.15;
+          ma.kbSoldCogs = Number((monthQty * avgUnitCost).toFixed(2));
           state.customerDues = state.customerDues || [];
           if (state.customerDues[0]) {
             state.customerDues[0].amount = Number(totalBalAll.toFixed(2));
@@ -1596,20 +1667,24 @@
         const res = await fetch(ep + '?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const remote = await res.json();
+        let pulledNewer = false;
         if (remote && remote.data && remote.updatedAt) {
           const rTime = Date.parse(remote.updatedAt) || 0;
           const lTime = Date.parse(state.meta?.updatedAt) || 0;
           if (rTime > lTime + 1500) {
             state = { ...JSON.parse(JSON.stringify(INITIAL_DATA)), ...remote.data };
             saveState(true); render();
+            pulledNewer = true;
           }
         }
-        const put = await fetch(ep, {
+        if (!pulledNewer) {
+          const put = await fetch(ep, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ data: state, updatedAt: state.meta.updatedAt })
         });
-        if (!put.ok) throw new Error('Save HTTP ' + put.status);
+          if (!put.ok) throw new Error('Save HTTP ' + put.status);
+        }
         setBadge('● সিঙ্ক চালু আছে');
         if (!silent) toast('সব ফোনের সাথে ডেটা সিঙ্ক হয়েছে!');
       } catch (e) {
@@ -1744,6 +1819,8 @@
           </div>
         </div>
 
+        ${renderOpening16AprPanel()}
+
         ${renderZeroDiscrepancyPanel()}
 
         ${renderReconciliationPanel()}
@@ -1775,6 +1852,7 @@
             </div>
             <div class="btn-group no-print">
               <button class="btn small primary" onclick="openColorPieceEntryModal()">+ রঙের পিস এন্ট্রি করুন</button>
+              <button class="btn small gold" onclick="openColorEntriesHistoryModal()">📋 এন্ট্রি দেখুন / ডিলিট</button>
               <button class="btn small" onclick="setColorToneFilter('ALL')">সব (48)</button>
               <button class="btn small gold" onclick="setColorToneFilter('ডিপ')">ডিপ (24)</button>
               <button class="btn small purple" onclick="setColorToneFilter('লাইট')">লাইট (24)</button>
@@ -2466,8 +2544,9 @@
     window.savePurchase = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const purId = 'PUR_' + Date.now();
       state.purchases.push({
-        id: 'PUR_' + Date.now(),
+        id: purId,
         mahajanId: fd.get('mahajanId'),
         date: fd.get('date'),
         billNo: fd.get('billNo'),
@@ -2496,6 +2575,7 @@
       if (pTotal > 0) {
         state.fabricBatches.push({
           id: 'FAB_' + Date.now(),
+          purchaseId: purId,
           date: fd.get('date'),
           name: fd.get('desc') || fd.get('billNo'),
           kind: pMode === 'sack' ? 'bale' : 'than',
@@ -2522,6 +2602,7 @@
             <div class="field"><label>টাকার পরিমাণ (₹)</label><input type="number" step="0.01" name="amount" required></div>
             <div class="field"><label>মাধ্যম</label><select name="method"><option>Bank / NEFT</option><option>UPI</option><option>Cash</option></select></div>
             <div class="field full"><label>নোট</label><input name="note" placeholder="যেমন: বিল বাবদ জমা"></div>
+            <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" name="autoCash" checked style="width:auto"> ক্যাশ / ব্যাংক খাতায় অটো-খরচ হিসেবে যোগ করুন</label></div>
           </div>
           <div class="btn-group" style="margin-top:14px"><button class="btn primary" type="submit">পেমেন্ট সেভ করুন</button></div>
         </form>
@@ -2530,7 +2611,14 @@
     window.saveMahajanPay = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      state.mahajanPayments.push({ id: 'MP_' + Date.now(), mahajanId: fd.get('mahajanId'), date: fd.get('date'), amount: parseFloat(fd.get('amount') || 0), method: fd.get('method'), note: fd.get('note') || '' });
+      const mpId = 'MP_' + Date.now();
+      const mId = fd.get('mahajanId');
+      const amt = parseFloat(fd.get('amount') || 0);
+      const mObj = state.mahajans.find(m => m.id === mId);
+      state.mahajanPayments.push({ id: mpId, mahajanId: mId, date: fd.get('date'), amount: amt, method: fd.get('method'), note: fd.get('note') || '' });
+      if (fd.get('autoCash')) {
+        syncCashLinkedEntry('MP_' + mpId, true, { date: fd.get('date'), type: 'out', mode: fd.get('method'), desc: `মহাজন পেমেন্ট: ${mObj ? mObj.name : mId}`, amount: amt });
+      }
       saveState(); closeModal(); render(); toast('মহাজন পেমেন্ট সেভ হয়েছে!');
     };
 
@@ -2556,9 +2644,16 @@
 
     window.deleteMahajanTx = (kind, id) => {
       if (!confirm('এই এন্ট্রিটি মুছে ফেলবেন?')) return;
-      if (kind === 'purchase') state.purchases = state.purchases.filter(x => x.id !== id);
-      else state.mahajanPayments = state.mahajanPayments.filter(x => x.id !== id);
-      saveState(); render(); toast('এন্ট্রি মুছে ফেলা হয়েছে।');
+      if (kind === 'purchase') {
+        state.purchases = state.purchases.filter(x => x.id !== id);
+        const beforeLen = (state.fabricBatches || []).length;
+        state.fabricBatches = (state.fabricBatches || []).filter(b => b.purchaseId !== id);
+        if (state.fabricBatches.length !== beforeLen) syncFabricStockFromBatches();
+      } else {
+        state.mahajanPayments = state.mahajanPayments.filter(x => x.id !== id);
+        syncCashLinkedEntry('MP_' + id, false, {});
+      }
+      saveState(); render(); toast('এন্ট্রি ও সম্পর্কিত স্টক/ক্যাশ মুছে ফেলা হয়েছে।');
     };
 
     window.syncKgCuttingToCalculators = () => {
@@ -2628,7 +2723,16 @@
             <div class="field"><label>সাইজ</label><select name="size"><option value="38">38 সাইজ (38)</option><option value="42">42 সাইজ (42)</option><option value="43">43 সাইজ (43)</option><option value="অন্যান্য">অন্যান্য / সাধারণ</option></select></div>
             <div class="field"><label>কাজের জন্য দেওয়া পিস (Issued)</label><input type="number" name="issuedPcs" value="0" min="0"></div>
             <div class="field"><label>তৈরি হয়ে ফেরত পিস (Returned)</label><input type="number" name="returnedPcs" id="kwReturned" value="0" min="0" oninput="calcKwWage()"></div>
-            <div class="field"><label>মজুরি দর (প্রতি ডজন ₹ — কম/বেশি করতে পারেন)</label><input type="number" step="0.01" name="ratePerDozen" id="kwRate" value="${firstK ? firstK.ratePerDozen : 36}" oninput="calcKwWage()"></div>
+            <div class="field">
+              <label>মজুরি দর (প্রতি ডজন ₹ — কম/বেশি করতে পারেন)</label>
+              <input type="number" step="0.01" name="ratePerDozen" id="kwRate" value="${firstK ? firstK.ratePerDozen : 36}" oninput="calcKwWage()">
+              <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">
+                <button type="button" class="btn small" onclick="document.getElementById('kwRate').value=20;calcKwWage()">₹20</button>
+                <button type="button" class="btn small" onclick="document.getElementById('kwRate').value=22;calcKwWage()">₹22</button>
+                <button type="button" class="btn small" onclick="document.getElementById('kwRate').value=24;calcKwWage()">₹24</button>
+                <button type="button" class="btn small" onclick="document.getElementById('kwRate').value=36;calcKwWage()">₹36</button>
+              </div>
+            </div>
             <div class="field"><label>মোট মজুরি (₹ অটো হিসাব)</label><input type="number" step="0.01" name="wage" id="kwWage" value="0"></div>
             <div class="field"><label>অগ্রিম / মজুরি প্রদান (Paid ₹)</label><input type="number" step="0.01" name="paid" value="0"></div>
             <div class="field full"><label>অতিরিক্ত নোট (ঐচ্ছিক)</label><input name="item" placeholder="যেমন: 80kg বস্তা বা বিশেষ নোট"></div>
@@ -2664,11 +2768,15 @@
       const fType = fd.get('fabricType') || 'than';
       const fTag = fType === 'kg' ? 'কেজি মাল' : 'থান';
       const extra = (fd.get('item') || '').trim();
+      const klId = 'KL_' + Date.now();
+      const kId = fd.get('karigarId');
+      const paidAmt = parseFloat(fd.get('paid') || 0);
+      const kObj = state.karigars.find(x => x.id === kId);
       const itemLabel = `সাইজ ${sz} — ${qual} (${fTag})${extra ? ' · ' + extra : ''}`;
       state.karigarLogs.push({
-        id: 'KL_' + Date.now(),
+        id: klId,
         date: fd.get('date'),
-        karigarId: fd.get('karigarId'),
+        karigarId: kId,
         size: sz,
         fabricType: fType,
         quality: qual,
@@ -2677,11 +2785,14 @@
         returnedPcs: parseInt(fd.get('returnedPcs') || 0, 10),
         ratePerDozen: parseFloat(fd.get('ratePerDozen') || 0),
         wage: parseFloat(fd.get('wage') || 0),
-        paid: parseFloat(fd.get('paid') || 0),
+        paid: paidAmt,
         note: extra
       });
+      if (paidAmt > 0) {
+        syncCashLinkedEntry('KL_' + klId, true, { date: fd.get('date'), type: 'out', mode: 'Cash', desc: `কারিগর পেমেন্ট: ${kObj ? kObj.name : kId}`, amount: paidAmt });
+      }
       syncKgCuttingToCalculators();
-      saveState(); closeModal(); render(); toast('কারিগরের হিসাব ও অটো-ক্যালকুলেটর আপডেট হয়েছে!');
+      saveState(); closeModal(); render(); toast('কারিগরের হিসাব, ক্যাশ ও অটো-ক্যালকুলেটর আপডেট হয়েছে!');
     };
 
     window.openNewKarigarModal = () => {
@@ -2708,6 +2819,7 @@
     window.deleteKarigarLog = (id) => {
       if (!confirm('এই কারিগর এন্ট্রিটি মুছে ফেলবেন?')) return;
       state.karigarLogs = state.karigarLogs.filter(x => x.id !== id);
+      syncCashLinkedEntry('KL_' + id, false, {});
       syncKgCuttingToCalculators();
       saveState(); render(); toast('এন্ট্রি মুছে ফেলা হয়েছে।');
     };
@@ -2822,6 +2934,8 @@
       l.size = fd.get('size') || 'অন্যান্য';
       l.item = fd.get('item') || `সাইজ ${l.size} — ${l.quality}`;
       l.note = fd.get('note') || '';
+      const kObj = state.karigars.find(x => x.id === l.karigarId);
+      syncCashLinkedEntry('KL_' + l.id, l.paid > 0, { date: l.date, type: 'out', mode: 'Cash', desc: `কারিগর পেমেন্ট: ${kObj ? kObj.name : l.karigarId}`, amount: l.paid });
       syncKgCuttingToCalculators();
       saveState(); closeModal(); render(); toast('এন্ট্রি কারেকশন ও অটো-হিসাব সেভ হয়েছে!');
     };
@@ -2926,8 +3040,11 @@
     window.saveExpense = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      state.expenses.push({ id: 'EXP_' + Date.now(), date: fd.get('date'), category: fd.get('category'), desc: fd.get('desc'), amount: parseFloat(fd.get('amount') || 0) });
-      saveState(); closeModal(); render(); toast('খরচ সেভ হয়েছে!');
+      const expId = 'EXP_' + Date.now();
+      const amt = parseFloat(fd.get('amount') || 0);
+      state.expenses.push({ id: expId, date: fd.get('date'), category: fd.get('category'), desc: fd.get('desc'), amount: amt });
+      syncCashLinkedEntry('EXP_' + expId, true, { date: fd.get('date'), type: 'out', mode: 'Cash', desc: `${fd.get('category')}: ${fd.get('desc')}`, amount: amt });
+      saveState(); closeModal(); render(); toast('খরচ ও ক্যাশবুক অটো-আপডেট হয়েছে!');
     };
 
     window.openEditExpenseModal = (id) => {
@@ -2959,6 +3076,7 @@
     window.deleteExpense = (id) => {
       if (!confirm('এই খরচ এন্ট্রি মুছে ফেলবেন?')) return;
       state.expenses = state.expenses.filter(x => x.id !== id);
+      syncCashLinkedEntry('EXP_' + id, false, {});
       saveState(); render(); toast('খরচ এন্ট্রি মুছে ফেলা হয়েছে।');
     };
 
@@ -3150,6 +3268,30 @@
         note: fd.get('note') || ''
       });
       saveState(); closeModal(); render(); toast(`${cObj.bnName} (${fd.get('pcs')} pcs) অটো কালার চার্টে যুক্ত হয়েছে!`);
+    };
+
+    window.openColorEntriesHistoryModal = () => {
+      const list = (state.colorStockEntries || []).slice().reverse();
+      openModal('48 কালার চার্ট এন্ট্রি তালিকা (দেখুন ও ডিলিট)', list.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>তারিখ</th><th>রঙ</th><th>সাইজ</th><th class="right">পিস</th><th class="no-print">মুছুন</th></tr></thead>
+            <tbody>
+              ${list.map(e => `<tr>
+                <td>${esc(e.date)}</td>
+                <td><b>${esc(e.colorCode)}</b> — ${esc(e.colorName || '')}</td>
+                <td>${esc(e.size)}</td>
+                <td class="right"><b>${e.pcs} pcs</b></td>
+                <td class="no-print"><button class="btn small danger" onclick="deleteColorPieceEntry('${e.id}')">🗑</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<div class="notice">এখনো কোনো কালার পিস এন্ট্রি করা হয়নি।</div>');
+    };
+    window.deleteColorPieceEntry = (id) => {
+      state.colorStockEntries = (state.colorStockEntries || []).filter(x => x.id !== id);
+      saveState(); openColorEntriesHistoryModal(); render(); toast('কালার এন্ট্রি মুছে ফেলা হয়েছে।');
     };
 
     window._colorToneFilter = window._colorToneFilter || 'ALL';
@@ -3520,7 +3662,8 @@
               <div class="sub">দোকানদারের দাম স্থির রেখে সর্বোচ্চ কাপড় দর ও ভবিষ্যৎ মজুরি বৃদ্ধি (+₹${hike}/ডজন) অনুযায়ী প্রকৃত লাভ-লস</div>
             </div>
             <div class="btn-group no-print">
-              <button class="btn small ${hike === 0 ? 'primary' : ''}" onclick="setWageHikeSim(0)">বর্তমান (₹85/ডজন)</button>
+              <button class="btn small gold" onclick="openSewingThreadRuleModal()">⚙ কাটিং/সেলাই রেট</button>
+              <button class="btn small ${hike === 0 ? 'primary' : ''}" onclick="setWageHikeSim(0)">বর্তমান (₹${getConversionCostDz(0)}/ডজন)</button>
               <button class="btn small ${hike === 6 ? 'primary' : ''}" onclick="setWageHikeSim(6)">+₹6/ডজন</button>
               <button class="btn small ${hike === 12 ? 'primary' : ''}" onclick="setWageHikeSim(12)">+₹12/ডজন</button>
               <button class="btn small ${hike === 18 ? 'primary' : ''}" onclick="setWageHikeSim(18)">+₹18/ডজন</button>
@@ -3999,6 +4142,100 @@
       };
     }
 
+    function renderOpening16AprPanel() {
+      const op = state.opening16Apr2026 || INITIAL_DATA.opening16Apr2026;
+      const mDue = mahajanStats('MAH_GAYATRI').netDue;
+      const custDue = (state.customerDues || []).filter(x => !x.settled).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const liveBatchRaw = (state.fabricBatches || []).reduce((s, b) => s + Number(b.totalCost || 0), 0);
+      const rawStockVal = liveBatchRaw > 0 ? liveBatchRaw : Number(op.closingRawStock || 46910);
+      const clAssets = custDue + Number(op.closingReadyCost || 68335.84) + rawStockVal + Number(op.closingPintuAdv || 5086) + 514;
+      const clLiab = mDue + Number(op.closingKarigarDue || 2004);
+      const clNet = clAssets - clLiab;
+      const capDiff = clNet - Number(op.netCapital || 231751);
+      const cashSurplus = Number(op.periodCashIn || 0) - Number(op.periodSupplierPaid || 0) - Number(op.periodDailyExp || 0);
+      const grossOriginalProfit = cashSurplus + capDiff;
+      const netOriginalProfit = grossOriginalProfit - Number(op.preNovPolyDelivery || 0);
+
+      return `
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <div>
+              <h3 style="margin:0">16/04/2026 ওপেনিং মূলধন বনাম আজকের অরজিনাল লাভ-লস (v37)</h3>
+              <div class="sub">16/04/26-এর খাতার ওপেনিং (${money(op.netCapital)}) থেকে আজকের স্টক, পাওনা, দেনা ও নগদ প্রবাহ মিলিয়ে প্রকৃত লাভ</div>
+            </div>
+            <div class="btn-group no-print">
+              <button class="btn small gold" onclick="openOpening16AprModal()">✏ পলি/ডেলিভারি বা ওপেনিং আপডেট</button>
+            </div>
+          </div>
+
+          <div class="cards">
+            <div class="card">
+              <div class="metric-label">16/04/26 ওপেনিং নিট মূলধন</div>
+              <div class="metric">${money(op.netCapital)}</div>
+              <div class="metric-note">সম্পদ ${money(op.totalAssets)} − দেনা ${money(op.totalLiabilities)}</div>
+            </div>
+            <div class="card">
+              <div class="metric-label">নগদ উদ্বৃত্ত (16/04 → আজ)</div>
+              <div class="metric green">+${money(cashSurplus)}</div>
+              <div class="metric-note">ইন ${money(op.periodCashIn)} − পেমেন্ট ${money(op.periodSupplierPaid)} − খরচ ${money(op.periodDailyExp)}</div>
+            </div>
+            <div class="card">
+              <div class="metric-label">হাতে নগদ ক্যাশবুক (04/12)</div>
+              <div class="metric purple">${money(op.cashInHandNow)}</div>
+              <div class="metric-note">ক্যাশবুক বর্তমান ব্যালেন্স</div>
+            </div>
+            <div class="card">
+              <div class="metric-label">অরজিনাল নিট লাভ (16/04 → আজ)</div>
+              <div class="metric ${netOriginalProfit >= 0 ? 'green' : 'red'}">${money(netOriginalProfit)}</div>
+              <div class="metric-note">গ্রস ${money(grossOriginalProfit)} − পলি/ডেলিভারি ${money(op.preNovPolyDelivery || 0)}</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>16/04/2026 ওপেনিং খাতা (সম্পদ ও দেনা)</th><th class="right">টাকা</th><th>04/12/2026 বর্তমান অবস্থান</th><th class="right">টাকা</th></tr></thead>
+              <tbody>
+                <tr><td>রেডি স্টক + সায়া সেলাই (368×48)</td><td class="right">${money(Number(op.stockReady) + Number(op.sayaSewing))}</td><td>খাতাবুক রেডি সায়া স্টক (ক্রয়মূল্যে)</td><td class="right">${money(op.closingReadyCost)}</td></tr>
+                <tr><td>মার্কেট বাকি (কাস্টমার পাওনা)</td><td class="right">${money(op.marketDue)}</td><td>বর্তমান মার্কেট বাকি (29 জন কাস্টমার)</td><td class="right">${money(custDue)}</td></tr>
+                <tr><td>থান স্টক (40,740 + 6,192 + 4,200)</td><td class="right">${money(op.thanStockTotal)}</td><td>ঘরের বেল্ট ও থান স্টক (অটো)</td><td class="right">${money(rawStockVal)}</td></tr>
+                <tr><td>পিন্টু সাহা জমা (পাওনা)</td><td class="right">${money(op.pintuAdvance)}</td><td>পিন্টু সাহা পাওনা + নতুন মজুরি</td><td class="right">${money(Number(op.closingPintuAdv) + 514)}</td></tr>
+                <tr><td>ওপেনিং দেনা (গায়ত্রী + দীপা + রিতা)</td><td class="right" style="color:var(--red)">-${money(op.totalLiabilities)}</td><td>বর্তমান দেনা (গায়ত্রী + কারিগর)</td><td class="right" style="color:var(--red)">-${money(clLiab)}</td></tr>
+                <tr style="background:#f4f8f6"><td><b>16/04/26 নিট মূলধন</b></td><td class="right"><b>${money(op.netCapital)}</b></td><td><b>বর্তমান স্টক ও পাওনা−দেনা</b></td><td class="right"><b>${money(clNet)}</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    window.openOpening16AprModal = () => {
+      const op = state.opening16Apr2026 || INITIAL_DATA.opening16Apr2026;
+      openModal('16/04/26 ওপেনিং ও পলি/ডেলিভারি খরচ আপডেট', `
+        <form onsubmit="saveOpening16AprForm(event)">
+          <div class="field-grid">
+            <div class="field full"><label>16/04 → 20/11 পলি, ডেলিভারি ও সুতো খরচ (₹)</label><input type="number" step="0.01" name="preNovPolyDelivery" value="${Number(op.preNovPolyDelivery || 0)}"></div>
+            <div class="field"><label>22/11 → আজ দৈনন্দিন খরচ (₹)</label><input type="number" step="0.01" name="periodDailyExp" value="${Number(op.periodDailyExp || 2222)}"></div>
+            <div class="field"><label>হাতে থাকা ক্যাশবুক ব্যালেন্স (₹)</label><input type="number" step="0.01" name="cashInHandNow" value="${Number(op.cashInHandNow || 16178)}"></div>
+            <div class="field"><label>বর্তমান রেডি স্টক ক্রয়মূল্য (₹)</label><input type="number" step="0.01" name="closingReadyCost" value="${Number(op.closingReadyCost || 68335.84)}"></div>
+            <div class="field"><label>বেল্ট ও থান স্টক মূল্য (₹)</label><input type="number" step="0.01" name="closingRawStock" value="${Number(op.closingRawStock || 46910)}"></div>
+          </div>
+          <div class="btn-group" style="margin-top:14px"><button class="btn primary" type="submit">সেভ করুন</button></div>
+        </form>
+      `);
+    };
+
+    window.saveOpening16AprForm = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.opening16Apr2026 = state.opening16Apr2026 || { ...INITIAL_DATA.opening16Apr2026 };
+      state.opening16Apr2026.preNovPolyDelivery = parseFloat(fd.get('preNovPolyDelivery') || 0);
+      state.opening16Apr2026.periodDailyExp = parseFloat(fd.get('periodDailyExp') || 0);
+      state.opening16Apr2026.cashInHandNow = parseFloat(fd.get('cashInHandNow') || 0);
+      state.opening16Apr2026.closingReadyCost = parseFloat(fd.get('closingReadyCost') || 0);
+      state.opening16Apr2026.closingRawStock = parseFloat(fd.get('closingRawStock') || 0);
+      saveState(); closeModal(); render(); toast('16/04/26 ওপেনিং ও লাভ-লস আপডেট হয়েছে!');
+    };
+
     function renderZeroDiscrepancyPanel() {
       const g = getZeroDiscrepancyReport();
       return `
@@ -4101,6 +4338,8 @@
       else if (activeTab === 'sync') app.innerHTML = renderSync();
     }
 
+    window.addEventListener('online', () => syncWithFirebase(true));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncWithFirebase(true); });
     render();
     syncWithFirebase(true);
   })();
