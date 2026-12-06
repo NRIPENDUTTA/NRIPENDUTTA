@@ -391,7 +391,7 @@
   </div>
 
   <footer class="foot">
-    TANISHA DRESSES · বেথুয়াডহরী স্টেশন পাড়া, নদীয়া · v37 AUTO-AUDIT & SMART PDF SYNC · কাট-অফ নিয়ম: 21/11/2026 পর্যন্ত পুরনো হিসাব, 22/11/2026 থেকে নতুন হিসাব
+    TANISHA DRESSES · বেথুয়াডহরী স্টেশন পাড়া, নদীয়া · v38 QUALITY-NAME & 80KG BAG RULE · কাট-অফ নিয়ম: 21/11/2026 পর্যন্ত পুরনো হিসাব, 22/11/2026 থেকে নতুন হিসাব
   </footer>
 
   <div id="modalRoot"></div>
@@ -629,11 +629,11 @@
       },
       wageHikeExtraDz: 0,
       qualityCostMaster: [
-        { id: 'Q_SD42', name: 'SUPER DELUXE (8052) — 42', size: '42', stdFabricRateM: 61.00, metersPerPc: 2.00, sellPrice: 134.15, kbOpeningQty: 350, kbOpeningCostVal: 44915.50 },
-        { id: 'Q_P78_42', name: 'PREMIUM COTTON (78) — 42', size: '42', stdFabricRateM: 55.00, metersPerPc: 2.00, sellPrice: 124.25, kbOpeningQty: 204, kbOpeningCostVal: 24139.32 },
-        { id: 'Q_P78_38', name: 'PREMIUM COTTON (78) — 38', size: '38', stdFabricRateM: 55.00, metersPerPc: 1.846154, sellPrice: 115.00, kbOpeningQty: 14, kbOpeningCostVal: 1529.22 },
-        { id: 'Q_P70_42', name: 'PREMIUM COTTON (70) — 42', size: '42', stdFabricRateM: 49.00, metersPerPc: 2.00, sellPrice: 115.00, kbOpeningQty: 25, kbOpeningCostVal: 2608.25 },
-        { id: 'Q_P70_38', name: 'PREMIUM COTTON (70) / WHITE — 38', size: '38', stdFabricRateM: 49.00, metersPerPc: 1.846154, sellPrice: 110.00, kbOpeningQty: 9, kbOpeningCostVal: 945.00 }
+        { id: 'Q_SD42', name: 'SUPER DELUXE (8052) — 42', customName: 'SUPER DELUXE', size: '42', stdFabricRateM: 61.00, metersPerPc: 2.00, sellPrice: 134.15, kbOpeningQty: 350, kbOpeningCostVal: 44915.50 },
+        { id: 'Q_P78_42', name: 'PREMIUM COTTON (78) — 42', customName: 'PREMIUM COTTON', size: '42', stdFabricRateM: 55.00, metersPerPc: 2.00, sellPrice: 124.25, kbOpeningQty: 204, kbOpeningCostVal: 24139.32 },
+        { id: 'Q_P78_38', name: 'PREMIUM COTTON (78) — 38', customName: 'PREMIUM COTTON', size: '38', stdFabricRateM: 55.00, metersPerPc: 1.846154, sellPrice: 115.00, kbOpeningQty: 14, kbOpeningCostVal: 1529.22 },
+        { id: 'Q_P70_42', name: 'PREMIUM COTTON (70) — 42', customName: 'PREMIUM COTTON', size: '42', stdFabricRateM: 49.00, metersPerPc: 2.00, sellPrice: 115.00, kbOpeningQty: 25, kbOpeningCostVal: 2608.25 },
+        { id: 'Q_P70_38', name: 'PREMIUM COTTON (70) / WHITE — 38', customName: 'FRIEND / WHITE', size: '38', stdFabricRateM: 49.00, metersPerPc: 1.846154, sellPrice: 110.00, kbOpeningQty: 9, kbOpeningCostVal: 945.00 }
       ],
       fabricBatches: [
         { id: 'FAB_01', date: '2026-09-30', name: 'V. GOLD (আগের বিল)', kind: 'than', thans: 4, meters: 96, kg: 0, actualRate: 54.25, stdRate: 61.00, targetQuality: 'SUPER DELUXE (8052) — 42', totalCost: 5208.00, status: 'কাটিং হয়নি', note: 'ঘরে থাকা 4 থান (96 মি.) → SUPER DELUXE 42-এ যাবে' },
@@ -655,7 +655,7 @@
       monthlyKhatabookAudits: [
         { id: 'MA_2026_11', month: '2026-11', openingReadyPcs: 602, kbNewStockAdded: 0, kbSoldPcs: 0, kbSalesRevenue: 0, kbSoldCogs: 0, kbClosingReadyPcs: 602, note: '23/11/26 খাতাবুক ইনভেন্টরি রিপোর্ট (602 পিস রেডি সায়া, খরচ ₹74,137.29, বিক্রয় মূল্য ₹77,774.50)' }
       ],
-      meta: { updatedAt: new Date().toISOString(), cutoffDate: CUTOFF_DATE, version: 'v35_ZERO_DISCREPANCY_FINAL' }
+      meta: { updatedAt: new Date().toISOString(), cutoffDate: CUTOFF_DATE, version: 'v38_QUALITY_NAME_80KG_BAG_RULE' }
     };
 
     let state = loadState();
@@ -686,7 +686,7 @@
           qualityCostMaster: (parsed.qualityCostMaster && parsed.qualityCostMaster.length) ? parsed.qualityCostMaster : JSON.parse(JSON.stringify(INITIAL_DATA.qualityCostMaster)),
           fabricBatches: (parsed.fabricBatches && parsed.fabricBatches.length) ? parsed.fabricBatches : JSON.parse(JSON.stringify(INITIAL_DATA.fabricBatches)),
           monthlyKhatabookAudits: (parsed.monthlyKhatabookAudits && parsed.monthlyKhatabookAudits.length) ? parsed.monthlyKhatabookAudits : JSON.parse(JSON.stringify(INITIAL_DATA.monthlyKhatabookAudits)),
-          meta: { ...(parsed.meta || {}), cutoffDate: CUTOFF_DATE, version: 'v35_ZERO_DISCREPANCY_FINAL' }
+          meta: { ...(parsed.meta || {}), cutoffDate: CUTOFF_DATE, version: 'v38_QUALITY_NAME_80KG_BAG_RULE' }
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(INITIAL_DATA));
@@ -761,6 +761,16 @@
         </div>`;
     }
     window.closeModal = () => { document.getElementById('modalRoot').innerHTML = ''; };
+    function askDeleteConfirm(msg, onConfirm) {
+      window._pendingConfirmFn = onConfirm;
+      openModal('নিশ্চিত করুন', `
+        <p style="margin:4px 0 16px;font-size:15px">${esc(msg)}</p>
+        <div class="btn-group">
+          <button class="btn danger" onclick="const fn=window._pendingConfirmFn;window._pendingConfirmFn=null;closeModal();if(fn)fn();">হ্যাঁ, মুছে ফেলুন</button>
+          <button class="btn" onclick="window._pendingConfirmFn=null;closeModal()">না, বাতিল</button>
+        </div>
+      `);
+    }
 
     function isArtisanActive(k, refDate = getTodayStr()) {
       if (!k.status || k.status === 'active') return true;
@@ -1138,6 +1148,11 @@
       p.method = fd.get('method');
       p.amount = parseFloat(fd.get('amount') || 0);
       p.note = fd.get('note') || '';
+      const hasLinked = (state.cashEntries || []).some(c => c.refId === 'MP_' + p.id);
+      if (hasLinked) {
+        const mObj = state.mahajans.find(m => m.id === p.mahajanId);
+        syncCashLinkedEntry('MP_' + p.id, p.amount > 0, { date: p.date, type: 'out', mode: p.method, desc: `মহাজন পেমেন্ট: ${mObj ? mObj.name : p.mahajanId}`, amount: p.amount });
+      }
       saveState(); closeModal(); render(); toast('মহাজন পেমেন্ট কারেকশন সেভ হয়েছে!');
     };
 
@@ -1320,10 +1335,11 @@
     };
 
     window.deleteDhupTx = (id) => {
-      if (!confirm('এই ধূপকাঠি এন্ট্রি মুছে ফেলবেন?')) return;
+      askDeleteConfirm('এই ধূপকাঠি এন্ট্রি মুছে ফেলবেন?', () => {
       state.dhupEntries = (state.dhupEntries || []).filter(x => x.id !== id);
       state.salesSummary = state.salesSummary.filter(x => x.id !== 'SL_' + id);
       saveState(); render(); toast('ধূপকাঠি এন্ট্রি মুছে ফেলা হয়েছে।');
+      });
     };
 
     function shareWhatsApp(phone, text) {
@@ -2262,7 +2278,7 @@
         </div>
 
         <div class="panel">
-          <h3>80 কেজি বস্তা কাটিং-পরবর্তী 38 ও 42 সাইজ ক্যালকুলেটর</h3>
+          <h3>কেজি মাল (80 কেজি বস্তা) — কাটিং-পরবর্তী 38 ও 42 সাইজ ক্যালকুলেটর</h3>
           <form onsubmit="saveSackBatchForm(event)">
             <div class="field-grid">
               <div class="field"><label>বস্তার মোট ওজন (কেজি)</label><input type="number" step="0.01" id="sbSackKg" value="${sbData.sackKg}" oninput="liveSackPreview()"></div>
@@ -2643,7 +2659,7 @@
     };
 
     window.deleteMahajanTx = (kind, id) => {
-      if (!confirm('এই এন্ট্রিটি মুছে ফেলবেন?')) return;
+      askDeleteConfirm('এই এন্ট্রিটি মুছে ফেলবেন?', () => {
       if (kind === 'purchase') {
         state.purchases = state.purchases.filter(x => x.id !== id);
         const beforeLen = (state.fabricBatches || []).length;
@@ -2654,6 +2670,7 @@
         syncCashLinkedEntry('MP_' + id, false, {});
       }
       saveState(); render(); toast('এন্ট্রি ও সম্পর্কিত স্টক/ক্যাশ মুছে ফেলা হয়েছে।');
+      });
     };
 
     window.syncKgCuttingToCalculators = () => {
@@ -2707,18 +2724,23 @@
               <label>কাপড়ের ধরন</label>
               <select name="fabricType" id="kwFabricType" onchange="updateKwRate('fabric')">
                 <option value="than">থান / গজাল মাল</option>
-                <option value="kg">কেজি মাল / বস্তা (সাধারণত 80 কেজি)</option>
+                <option value="kg">কেজি মাল / বস্তা (হিসাবি ওজন 80 KG)</option>
               </select>
             </div>
             <div class="field">
-              <label>কোয়ালিটি (Quality)</label>
+              <label>কোয়ালিটি নম্বর (Quality Code)</label>
               <select name="quality" id="kwQuality">
-                <option value="SUPER DELUXE (8052)">SUPER DELUXE (8052)</option>
-                <option value="PREMIUM COTTON (78)">PREMIUM COTTON (78)</option>
-                <option value="PREMIUM COTTON (70)">PREMIUM COTTON (70)</option>
-                <option value="FRIEND / WHITE">FRIEND / WHITE</option>
+                <option value="SUPER DELUXE (8052)">8052</option>
+                <option value="PREMIUM COTTON (78)">78</option>
+                <option value="PREMIUM COTTON (70)">70</option>
+                <option value="FRIEND / WHITE">নম্বর নেই / FRIEND-WHITE</option>
                 <option value="অন্যান্য / সাধারণ">অন্যান্য / সাধারণ</option>
               </select>
+            </div>
+            <div class="field">
+              <label>কোয়ালিটির নাম (ঐচ্ছিক)</label>
+              <input name="qualityName" placeholder="যেমন: PREMIUM / DELUXE / WHITE">
+              <div class="sub">70, 78 বা 8052 নম্বরের সঙ্গে নিজের দেওয়া নামও সংরক্ষণ হবে</div>
             </div>
             <div class="field"><label>সাইজ</label><select name="size"><option value="38">38 সাইজ (38)</option><option value="42">42 সাইজ (42)</option><option value="43">43 সাইজ (43)</option><option value="অন্যান্য">অন্যান্য / সাধারণ</option></select></div>
             <div class="field"><label>কাজের জন্য দেওয়া পিস (Issued)</label><input type="number" name="issuedPcs" value="0" min="0"></div>
@@ -2765,6 +2787,8 @@
       const fd = new FormData(e.target);
       const sz = fd.get('size') || 'অন্যান্য';
       const qual = fd.get('quality') || '';
+      const qualityName = String(fd.get('qualityName') || '').trim();
+      const qualityLabel = qualityName ? `${qual} — ${qualityName}` : qual;
       const fType = fd.get('fabricType') || 'than';
       const fTag = fType === 'kg' ? 'কেজি মাল' : 'থান';
       const extra = (fd.get('item') || '').trim();
@@ -2772,7 +2796,20 @@
       const kId = fd.get('karigarId');
       const paidAmt = parseFloat(fd.get('paid') || 0);
       const kObj = state.karigars.find(x => x.id === kId);
-      const itemLabel = `সাইজ ${sz} — ${qual} (${fTag})${extra ? ' · ' + extra : ''}`;
+      const itemLabel = `সাইজ ${sz} — ${qualityLabel} (${fTag})${extra ? ' · ' + extra : ''}`;
+      const retPcs = parseInt(fd.get('returnedPcs') || 0, 10);
+      const isCutting = kObj && kObj.role === 'Cutting';
+      let usedMeters = 0, meterRate = 0, autoCutFabricCost = 0;
+      if (isCutting && fType === 'than' && retPcs > 0) {
+        const mPerPc = sz === '38' ? 1.846154 : 2.00;
+        const thanBatches = (state.fabricBatches || []).filter(b => b.kind !== 'bale');
+        const tCost = thanBatches.reduce((s, b) => s + Number(b.totalCost || 0), 0);
+        const tMeters = thanBatches.reduce((s, b) => s + Number(b.meters || 0), 0);
+        const avgRate = tMeters > 0 ? (tCost / tMeters) : 54.17;
+        meterRate = getMeterRateForLog(qual, avgRate);
+        usedMeters = Number((retPcs * mPerPc).toFixed(2));
+        autoCutFabricCost = Number((usedMeters * meterRate).toFixed(2));
+      }
       state.karigarLogs.push({
         id: klId,
         date: fd.get('date'),
@@ -2780,9 +2817,14 @@
         size: sz,
         fabricType: fType,
         quality: qual,
+        qualityName,
+        qualityLabel,
+        usedMeters,
+        meterRate,
+        autoCutFabricCost,
         item: itemLabel,
         issuedPcs: parseInt(fd.get('issuedPcs') || 0, 10),
-        returnedPcs: parseInt(fd.get('returnedPcs') || 0, 10),
+        returnedPcs: retPcs,
         ratePerDozen: parseFloat(fd.get('ratePerDozen') || 0),
         wage: parseFloat(fd.get('wage') || 0),
         paid: paidAmt,
@@ -2817,11 +2859,12 @@
     };
 
     window.deleteKarigarLog = (id) => {
-      if (!confirm('এই কারিগর এন্ট্রিটি মুছে ফেলবেন?')) return;
+      askDeleteConfirm('এই কারিগর এন্ট্রিটি মুছে ফেলবেন?', () => {
       state.karigarLogs = state.karigarLogs.filter(x => x.id !== id);
       syncCashLinkedEntry('KL_' + id, false, {});
       syncKgCuttingToCalculators();
       saveState(); render(); toast('এন্ট্রি মুছে ফেলা হয়েছে।');
+      });
     };
 
     window.openEditKarigarModal = (id) => {
@@ -2864,10 +2907,11 @@
     window.deleteKarigar = (id) => {
       const k = state.karigars.find(x => x.id === id);
       if (!k) return;
-      if (!confirm('"' + k.name + '" কারিগরকে তালিকা থেকে মুছে ফেলবেন?')) return;
+      askDeleteConfirm('"' + k.name + '" কারিগরকে তালিকা থেকে মুছে ফেলবেন?', () => {
       state.karigars = state.karigars.filter(x => x.id !== id);
       if (selectedKarigarId === id) selectedKarigarId = 'ALL';
       saveState(); render(); toast('কারিগর মুছে ফেলা হয়েছে।');
+      });
     };
 
     window.openEditKarigarLogModal = (id) => {
@@ -3019,9 +3063,10 @@
     };
 
     window.deleteSalePL = (id) => {
-      if (!confirm('এই এন্ট্রি মুছে ফেলবেন?')) return;
+      askDeleteConfirm('এই এন্ট্রি মুছে ফেলবেন?', () => {
       state.salesSummary = state.salesSummary.filter(x => x.id !== id);
       saveState(); render(); toast('এন্ট্রি মুছে ফেলা হয়েছে।');
+      });
     };
 
     window.openAddExpenseModal = () => {
@@ -3071,13 +3116,18 @@
       ex.category = fd.get('category');
       ex.desc = fd.get('desc');
       ex.amount = parseFloat(fd.get('amount') || 0);
+      const hasLinked = (state.cashEntries || []).some(c => c.refId === 'EXP_' + ex.id) || String(ex.date || '') > CUTOFF_DATE;
+      if (hasLinked) {
+        syncCashLinkedEntry('EXP_' + ex.id, ex.amount > 0, { date: ex.date, type: 'out', mode: 'Cash', desc: `${ex.category}: ${ex.desc}`, amount: ex.amount });
+      }
       saveState(); closeModal(); render(); toast('খরচ কারেকশন সেভ হয়েছে!');
     };
     window.deleteExpense = (id) => {
-      if (!confirm('এই খরচ এন্ট্রি মুছে ফেলবেন?')) return;
+      askDeleteConfirm('এই খরচ এন্ট্রি মুছে ফেলবেন?', () => {
       state.expenses = state.expenses.filter(x => x.id !== id);
       syncCashLinkedEntry('EXP_' + id, false, {});
       saveState(); render(); toast('খরচ এন্ট্রি মুছে ফেলা হয়েছে।');
+      });
     };
 
     window.downloadBackupJSON = () => {
@@ -3141,9 +3191,10 @@
       saveState(); closeModal(); render(); toast('ক্যাশ এন্ট্রি সেভ হয়েছে (v25)!');
     };
     window.deleteCashEntry = (id) => {
-      if (!confirm('এই ক্যাশ এন্ট্রি মুছে ফেলবেন?')) return;
+      askDeleteConfirm('এই ক্যাশ এন্ট্রি মুছে ফেলবেন?', () => {
       state.cashEntries = (state.cashEntries || []).filter(x => x.id !== id);
       saveState(); render(); toast('ক্যাশ এন্ট্রি মুছে ফেলা হয়েছে।');
+      });
     };
     window.openCustomerDueModal = () => {
       openModal('কাস্টমার বকেয়া এন্ট্রি', `
@@ -3301,7 +3352,7 @@
     };
 
     window.openUserGuideModal = () => {
-      openModal('TANISHA DRESSES (v37 AUTO-AUDIT & SMART PDF SYNC) — কোথায় কীভাবে কী করবেন', `
+      openModal('TANISHA DRESSES (v38 QUALITY-NAME & 80KG BAG RULE) — কোথায় কীভাবে কী করবেন', `
         <ul class="detail-list">
           <li><b>1. ড্যাশবোর্ড:</b> মহাজনের নিট বকেয়া, পিন্টু সাহার হিসাব, সব মালের লাভ-লস, ক্যাশ/ব্যাংক/UPI নিট, কাস্টমার বকেয়া এবং 21/11/2026-এর পরের অটোমেটিক ফ্যাক্টরি হিসাব এক জায়গায় দেখা যায়।</li>
           <li><b>2. 48 কালার চার্ট (ডিপ ও লাইট):</b> ড্যাশবোর্ডের নিচে 48টি রঙের নমুনা ও নাম দেওয়া আছে। <b>সব (48)</b>, <b>ডিপ (24)</b> বা <b>লাইট (24)</b> চাপুন; রঙের পাশের <b>+ পিস</b> বা <b>+ রঙের পিস এন্ট্রি করুন</b> চেপে শুধু <b>38</b> বা <b>42</b> সাইজ ও <b>কতো পিস</b> দিন। পিস ও ডজন অটোমেটিক যোগ হবে।</li>
@@ -3430,20 +3481,41 @@
       `;
     }
 
+    function getMeterRateForLog(qualityStr, avgThanRate) {
+      const qTxt = String(qualityStr || '').toUpperCase();
+      const qm = state.qualityCostMaster || [];
+      if (/8052|SUPER|DELUXE/.test(qTxt)) return Number(qm[0]?.stdFabricRateM || avgThanRate || 61);
+      if (/78/.test(qTxt)) return Number(qm[1]?.stdFabricRateM || avgThanRate || 55);
+      if (/70|FRIEND|WHITE/.test(qTxt)) return Number(qm[3]?.stdFabricRateM || avgThanRate || 49);
+      return avgThanRate || 54.17;
+    }
+
     function getFullAutoProductionCostEngine() {
       const rule = state.sewingRule || { reelsPerDozen: 1, ratePerReel: 7 };
       const reelsPerDozen = Math.max(0, Number(rule.reelsPerDozen ?? 1));
       const ratePerReel = Math.max(0, Number(rule.ratePerReel ?? 7));
 
       const batches = state.fabricBatches || [];
-      const totalPurchaseBillAmt = batches.reduce((s, b) => s + Number(b.totalCost || 0), 0);
-      const totalFabricKg = batches.reduce((s, b) => s + Number(b.kg || 0), 0);
-      const totalFabricMeters = batches.reduce((s, b) => s + Number(b.meters || 0), 0);
-      const totalFabricThan = batches.reduce((s, b) => s + Number(b.thans || 0), 0);
+      const thanBatches = batches.filter(b => b.kind !== 'bale');
+      const kgBatches = batches.filter(b => b.kind === 'bale');
+
+      const totalThanBillAmt = thanBatches.reduce((s, b) => s + Number(b.totalCost || 0), 0);
+      const totalFabricMeters = thanBatches.reduce((s, b) => s + Number(b.meters || 0), 0);
+      const totalFabricThan = thanBatches.reduce((s, b) => s + Number(b.thans || 0), 0);
+      const avgThanActualRate = totalFabricMeters > 0 ? (totalThanBillAmt / totalFabricMeters) : 54.17;
+
+      const totalKgBillAmt = kgBatches.reduce((s, b) => s + Number(b.totalCost || 0), 0);
+      const totalFabricKg = kgBatches.reduce((s, b) => s + Number(b.kg || 0), 0);
+      const totalPurchaseBillAmt = totalThanBillAmt + totalKgBillAmt;
 
       const kMap = new Map((state.karigars || []).map(k => [k.id, k]));
       let cutIssuedPcs = 0, cutReturnedPcs = 0, cutWageAutoTotal = 0;
       let sewIssuedPcs = 0, sewReturnedPcs = 0, sewWageAutoTotal = 0;
+
+      // Separate Kg vs Meter cutting & sewing tracking (> CUTOFF_DATE)
+      let thanCutPcs = 0, thanCutWage = 0, thanUsedMeters = 0, thanCutFabricCost = 0;
+      let kgCutPcs = 0, kgCutWage = 0;
+      let thanSewPcs = 0, thanSewWage = 0, kgSewPcs = 0, kgSewWage = 0;
 
       for (const l of (state.karigarLogs || [])) {
         if (l.archived || String(l.date || '') <= CUTOFF_DATE) continue;
@@ -3453,17 +3525,46 @@
         const ret = Number(l.returnedPcs || 0);
         const rateDoz = Number(l.ratePerDozen ?? (k ? k.ratePerDozen : 36));
         const calcWage = ret > 0 ? ((ret / 12) * rateDoz) : Number(l.wage || 0);
+        const isKg = l.fabricType === 'kg' || Number(l.ratePerDozen) === 24 || /কেজি|kg|বস্তা|বেল/i.test(l.item || '');
 
         if (role === 'Cutting') {
           cutIssuedPcs += iss;
           cutReturnedPcs += ret;
           cutWageAutoTotal += calcWage;
+          if (isKg) {
+            kgCutPcs += ret;
+            kgCutWage += calcWage;
+          } else {
+            thanCutPcs += ret;
+            thanCutWage += calcWage;
+            const sz = normSize(l.size || l.item);
+            const mPerPc = sz === '38' ? 1.846154 : 2.00;
+            const mUsed = l.usedMeters ? Number(l.usedMeters) : (ret * mPerPc);
+            const mRate = l.meterRate ? Number(l.meterRate) : avgThanActualRate;
+            thanUsedMeters += mUsed;
+            thanCutFabricCost += (mUsed * mRate);
+          }
         } else {
           sewIssuedPcs += iss;
           sewReturnedPcs += ret;
           sewWageAutoTotal += calcWage;
+          if (isKg) {
+            kgSewPcs += ret;
+            kgSewWage += calcWage;
+          } else {
+            thanSewPcs += ret;
+            thanSewWage += calcWage;
+          }
         }
       }
+
+      const thanCutTotalCost = thanCutFabricCost + thanCutWage;
+      const thanCutCostPerPc = thanCutPcs > 0 ? (thanCutTotalCost / thanCutPcs) : 0;
+      const thanRemainingMeters = Math.max(0, totalFabricMeters - thanUsedMeters);
+
+      const kgRawCostPerPc = kgCutPcs > 0 ? (totalKgBillAmt / kgCutPcs) : 0;
+      const kgCutTotalCost = kgCutPcs > 0 ? (totalKgBillAmt + kgCutWage) : 0;
+      const kgCutCostPerPc = kgCutPcs > 0 ? (kgCutTotalCost / kgCutPcs) : 0;
 
       const sewnDozens = sewReturnedPcs / 12;
       const autoThreadReels = sewnDozens * reelsPerDozen;
@@ -3471,11 +3572,9 @@
 
       const otherExpensesTotal = (state.expenses || []).filter(e => String(e.date || '') > CUTOFF_DATE).reduce((s, e) => s + Number(e.amount || 0), 0);
 
-      // Grand total auto cost = Purchase bills + Auto cutting wage + Auto sewing wage + Auto thread cost + Other expenses
       const totalWageAuto = cutWageAutoTotal + sewWageAutoTotal;
       const grandTotalCost = totalPurchaseBillAmt + totalWageAuto + autoThreadCost + otherExpensesTotal;
 
-      // 5% and 10% profit auto calculation
       const profit5Amt = grandTotalCost * 0.05;
       const sell5Total = grandTotalCost + profit5Amt;
       const profit10Amt = grandTotalCost * 0.10;
@@ -3490,9 +3589,28 @@
         reelsPerDozen,
         ratePerReel,
         totalPurchaseBillAmt,
+        totalThanBillAmt,
+        totalKgBillAmt,
+        avgThanActualRate,
         totalFabricKg,
         totalFabricMeters,
         totalFabricThan,
+        thanCutPcs,
+        thanCutWage,
+        thanUsedMeters,
+        thanRemainingMeters,
+        thanCutFabricCost,
+        thanCutTotalCost,
+        thanCutCostPerPc,
+        kgCutPcs,
+        kgCutWage,
+        kgRawCostPerPc,
+        kgCutTotalCost,
+        kgCutCostPerPc,
+        thanSewPcs,
+        thanSewWage,
+        kgSewPcs,
+        kgSewWage,
         cutIssuedPcs,
         cutReturnedPcs,
         cutPendingPcs: cutIssuedPcs - cutReturnedPcs,
@@ -3524,12 +3642,31 @@
         <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
             <div>
-              <h3 style="margin:0">অটোমেটিক মাল আসা, কাটিং, সেলাই, সুতো (${p.reelsPerDozen} রিল/ডজন) ও মোট খরচ (v31)</h3>
-              <div class="sub">যতো পিস সেলাই হবে, প্রতি 1 ডজনে ${p.reelsPerDozen} রিল সুতো (@${money(p.ratePerReel)}/রিল), কাটিং-সেলাই মজুরি ও মোট খরচ অটোমেটিক হিসাব হবে</div>
+              <h3 style="margin:0">কাটিং করা মালের অটোমেটিক খরচ — কেজি ও মিটার আলাদা হিসাব</h3>
+              <div class="sub">কেজি মাল (বস্তা) ও মিটার/থান মালের কাটিং পিস, কাপড়ের খরচ ও মজুরি সম্পূর্ণ আলাদাভাবে হিসাব হয় (সুতো ${p.reelsPerDozen} রিল/ডজন @${money(p.ratePerReel)})</div>
             </div>
             <div class="btn-group no-print">
               <button class="btn small gold" onclick="openSewingThreadRuleModal()">⚙ সুতো রেট / নিয়ম</button>
               <button class="btn small primary" onclick="openKarigarWorkModal()">+ কাটিং/সেলাই এন্ট্রি</button>
+            </div>
+          </div>
+
+          <div class="calc-result-grid" style="margin-bottom:12px">
+            <div class="calc-card">
+              <b>📏 মিটার / থান মাল — অটো কাটিং খরচ</b><br>
+              মোট থান স্টক: <b>${p.totalFabricThan} থান (${p.totalFabricMeters} মি.)</b> · গড় দর: ${money(p.avgThanActualRate)}/মি.<br>
+              কাটিং পিস: <b>${p.thanCutPcs} pcs</b> · ব্যবহৃত কাপড়: <b>${p.thanUsedMeters.toFixed(2)} মি.</b> (বাকি: ${p.thanRemainingMeters.toFixed(2)} মি.)<br>
+              কাটা কাপড়ের দাম: <b>${money(p.thanCutFabricCost)}</b> + কাটিং মজুরি: <b>${money(p.thanCutWage)}</b><br>
+              <span class="pill">মোট কাটিং খরচ: ${money(p.thanCutTotalCost)}</span>
+              ${p.thanCutPcs > 0 ? `<span class="pill purple">প্রতি পিস: ${money(p.thanCutCostPerPc)}</span>` : ''}
+            </div>
+            <div class="calc-card">
+              <b>⚖️ কেজি মাল / বস্তা — অটো কাটিং খরচ</b><br>
+              মোট বস্তা স্টক: <b>${p.totalFabricKg} কেজি</b> · মোট বিল: <b>${money(p.totalKgBillAmt)}</b><br>
+              কেজি কাটিং পিস: <b>${p.kgCutPcs} pcs</b> · গড় কাপড়/পিস: <b>${money(p.kgRawCostPerPc)}</b><br>
+              বস্তার কাপড় বিল: <b>${money(p.kgCutPcs > 0 ? p.totalKgBillAmt : 0)}</b> + কাটিং মজুরি: <b>${money(p.kgCutWage)}</b><br>
+              <span class="pill">মোট কাটিং খরচ: ${money(p.kgCutTotalCost)}</span>
+              ${p.kgCutPcs > 0 ? `<span class="pill purple">প্রতি পিস: ${money(p.kgCutCostPerPc)}</span>` : ''}
             </div>
           </div>
 
@@ -3545,16 +3682,22 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><b>1. বিল অনুযায়ী মাল আসা</b></td>
-                  <td>${p.totalFabricKg} কেজি · ${p.totalFabricMeters} মি. (${p.totalFabricThan} থান)</td>
-                  <td class="right"><b>${money(p.totalPurchaseBillAmt)}</b></td>
-                  <td>ক্রয় বিল থেকে অটো যুক্ত</td>
+                  <td><b>1A. মিটার / থান মাল ক্রয়</b></td>
+                  <td>${p.totalFabricThan} থান (${p.totalFabricMeters} মিটার)</td>
+                  <td class="right"><b>${money(p.totalThanBillAmt)}</b></td>
+                  <td>থান ও মিটার বিল আলাদা</td>
                 </tr>
                 <tr>
-                  <td><b>2. কাটিং হিসাব</b></td>
-                  <td>দেওয়া: ${p.cutIssuedPcs} pcs · কাটিং রেডি: <b>${p.cutReturnedPcs} pcs</b> (বাকি: ${p.cutPendingPcs} pcs)</td>
+                  <td><b>1B. কেজি মাল / বস্তা ক্রয়</b></td>
+                  <td>${p.totalFabricKg} কেজি (হিসাবি 80 KG বেল)</td>
+                  <td class="right"><b>${money(p.totalKgBillAmt)}</b></td>
+                  <td>কেজি বস্তার বিল আলাদা</td>
+                </tr>
+                <tr>
+                  <td><b>2. কাটিং হিসাব (মিটার + কেজি)</b></td>
+                  <td>মিটার কাটিং: <b>${p.thanCutPcs} pcs</b> · কেজি কাটিং: <b>${p.kgCutPcs} pcs</b> (মোট: ${p.cutReturnedPcs} pcs)</td>
                   <td class="right"><b>${money(p.cutWageAutoTotal)}</b></td>
-                  <td>কাটিং পিস ÷ 12 × কাটিং ডজন দর</td>
+                  <td>মিটার: ${money(p.thanCutWage)} · কেজি: ${money(p.kgCutWage)}</td>
                 </tr>
                 <tr>
                   <td><b>3. সেলাই হিসাব</b></td>
@@ -3658,7 +3801,7 @@
         <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
             <div>
-              <h3 style="margin:0">5 কোয়ালিটি স্ট্যান্ডার্ড খরচ (₹61 / ₹55 / ₹49 মিটার) ও মজুরি-বৃদ্ধি সিমুলেটর (v34)</h3>
+              <h3 style="margin:0">মিটার / থান মাল — কোয়ালিটি নম্বর, নাম ও স্ট্যান্ডার্ড খরচ</h3>
               <div class="sub">দোকানদারের দাম স্থির রেখে সর্বোচ্চ কাপড় দর ও ভবিষ্যৎ মজুরি বৃদ্ধি (+₹${hike}/ডজন) অনুযায়ী প্রকৃত লাভ-লস</div>
             </div>
             <div class="btn-group no-print">
@@ -3698,7 +3841,7 @@
                   const profDz = profPc * 12;
                   const mkPct = totPc > 0 ? (profPc / totPc * 100) : 0;
                   return `<tr>
-                    <td><b>${esc(q.name)}</b></td>
+                    <td><b>${(String(q.name || '').match(/8052|78|70/) || ['—'])[0]} ${esc(q.customName || String(q.name || '').replace(/\s*\((8052|78|70)\)\s*—?\s*(38|42)?/i, '').replace(/\s+—\s*(38|42)$/i, '').trim())} — ${esc(q.size || '')}</b></td>
                     <td class="right">₹${Number(q.stdFabricRateM || 0)}/মি.</td>
                     <td class="right">${money(fabPc)}</td>
                     <td class="right"><b>${money(totPc)}</b></td>
@@ -3802,11 +3945,11 @@
           <div class="field-grid">
             <div class="field"><label>তারিখ</label><input type="date" name="date" value="${getTodayStr()}" required></div>
             <div class="field"><label>কাপড়ের নাম (V. GOLD / PRATIGYA / GANI / ইত্যাদি)</label><input name="name" placeholder="যেমন: PRATIGYA / MUSKAN 8052" required></div>
-            <div class="field"><label>কাপড়ের ধরন</label><select name="kind"><option value="than">মিটার থান (Than)</option><option value="bale">কেজি বেল (FRIEND Cut-Piece)</option></select></div>
+            <div class="field"><label>কাপড়ের ধরন</label><select name="kind"><option value="than">মিটার থান (Than)</option><option value="bale">কেজি বেল (FRIEND Cut-Piece — 1 বস্তা = 80 KG)</option></select></div>
             <div class="field"><label>টার্গেট কোয়ালিটি</label><select name="targetQuality"><option value="SUPER DELUXE (8052) — 42">SUPER DELUXE (8052) — 42</option><option value="PREMIUM COTTON (78) — 42">PREMIUM COTTON (78) — 42</option><option value="PREMIUM COTTON (78) — 38">PREMIUM COTTON (78) — 38</option><option value="PREMIUM COTTON (70) — 42">PREMIUM COTTON (70) — 42</option><option value="মিক্সড (5 কোয়ালিটি)">মিক্সড (5 কোয়ালিটি)</option></select></div>
             <div class="field"><label>থান সংখ্যা (থান হলে)</label><input type="number" name="thans" value="0" min="0"></div>
             <div class="field"><label>মোট মিটার (থান হলে)</label><input type="number" step="0.01" name="meters" value="0" min="0"></div>
-            <div class="field"><label>মোট কেজি (বেল হলে)</label><input type="number" step="0.01" name="kg" value="0" min="0"></div>
+            <div class="field"><label>মোট কেজি (প্রতি বস্তা 80 KG হিসাবে)</label><input type="number" step="0.01" name="kg" value="80" min="0"></div>
             <div class="field"><label>আসল বিলের দর (₹/মি. বা ₹/কেজি)</label><input type="number" step="0.01" name="actualRate" value="54" required></div>
             <div class="field"><label>স্ট্যান্ডার্ড রেট (₹61 / ₹55 / ₹49)</label><input type="number" step="0.01" name="stdRate" value="61" required></div>
             <div class="field"><label>মোট বিল টাকা (₹)</label><input type="number" step="0.01" name="totalCost" required></div>
@@ -3836,7 +3979,8 @@
         status: 'কাটিং হয়নি',
         note: fd.get('note') || ''
       });
-      saveState(); closeModal(); render(); toast('নতুন কাপড় ব্যাচ যুক্ত হয়েছে (v34)!');
+      syncFabricStockFromBatches();
+      saveState(); closeModal(); render(); toast('নতুন কাপড় ব্যাচ ও ঘরের স্টক আপডেট হয়েছে!');
     };
 
     window.toggleFabricBatchStatus = (id) => {
@@ -3847,9 +3991,11 @@
     };
 
     window.deleteFabricBatch = (id) => {
-      if (!confirm('এই কাপড় ব্যাচটি মুছে ফেলবেন?')) return;
+      askDeleteConfirm('এই কাপড় ব্যাচটি মুছে ফেলবেন?', () => {
       state.fabricBatches = (state.fabricBatches || []).filter(x => x.id !== id);
-      saveState(); render(); toast('কাপড় ব্যাচ মুছে ফেলা হয়েছে।');
+      syncFabricStockFromBatches();
+      saveState(); render(); toast('কাপড় ব্যাচ ও ঘরের স্টক আপডেট হয়েছে।');
+      });
     };
 
     function calcBale5QualitySplit(bs) {
@@ -3857,10 +4003,12 @@
       const baleKg = Math.max(0.01, Number(bs.baleKg || 80));
       const baleCost = Number(bs.baleTotalCost || 39110);
       const effKgRate = baleCost / baleKg;
-      const kg38 = Number(bs.kgPerPc38 || 0.18);
-      const kg42 = Number(bs.kgPerPc42 || 0.20);
-      const cost38 = (kg38 * effKgRate) + convPc;
-      const cost42 = (kg42 * effKgRate) + convPc;
+      // Actual kg consumed per size is not measured. Allocate the bale's
+      // purchase cost evenly across the counted finished pieces as an estimate;
+      // never invent per-piece kg usage or a leftover-kg balance.
+      const rawCostPerPcEstimate = 0;
+      const cost38 = convPc;
+      const cost42 = convPc;
 
       const qMaster = state.qualityCostMaster || [];
       const p1 = Number(qMaster[0]?.sellPrice ?? 134.15);
@@ -3878,14 +4026,15 @@
       const total42 = q1 + q2 + q4;
       const total38 = q3 + q5;
       const totalPcs = total42 + total38;
-      const usedKg = (total42 * kg42) + (total38 * kg38);
-      const diffKg = baleKg - usedKg;
-      const totalProdCost = (total42 * cost42) + (total38 * cost38);
+      const usedKg = null;
+      const diffKg = null;
+      const rawCostPerPc = totalPcs > 0 ? (baleCost / totalPcs) : 0;
+      const totalProdCost = (total42 * (rawCostPerPc + cost42)) + (total38 * (rawCostPerPc + cost38));
       const totalSellVal = (q1 * p1) + (q2 * p2) + (q3 * p3) + (q4 * p4) + (q5 * p5);
       const netProfit = totalSellVal - totalProdCost;
       const markupPct = totalProdCost > 0 ? (netProfit / totalProdCost * 100) : 0;
 
-      return { effKgRate, cost38, cost42, total42, total38, totalPcs, usedKg, diffKg, totalProdCost, totalSellVal, netProfit, markupPct };
+      return { effKgRate, rawCostPerPc, cost38: cost38 + rawCostPerPc, cost42: cost42 + rawCostPerPc, total42, total38, totalPcs, usedKg, diffKg, totalProdCost, totalSellVal, netProfit, markupPct };
     }
 
     function renderBale5QualityPanel() {
@@ -3894,10 +4043,10 @@
       return `
         <div class="panel">
           <h3>80 কেজি FRIEND কাট-পিস বেল — 5 কোয়ালিটি ব্যাচ লাভ-লস (v34)</h3>
-          <div class="sub" style="margin-bottom:10px">এক বস্তা (₹${Number(bs.baleTotalCost || 39110).toLocaleString('en-IN')}) থেকে সেলাই শেষে 5 কোয়ালিটির কতো পিস বের হলো তা লিখলেই পুরো বস্তার নিট লাভ-লস অটোমেটিক বের হবে</div>
+          <div class="sub" style="margin-bottom:10px">এক বস্তা (হিসাবি 80 KG; ₹${Number(bs.baleTotalCost || 39110).toLocaleString('en-IN')}) থেকে তৈরি পিস লিখলে বেলের খরচ গড় হিসাবে ভাগ হবে; প্রকৃত KG ব্যবহার মাপা হয়নি</div>
           <form onsubmit="saveBale5QualityForm(event)">
             <div class="field-grid">
-              <div class="field"><label>বস্তার মোট ওজন (কেজি)</label><input type="number" step="0.1" id="b5Kg" value="${bs.baleKg}" oninput="liveBale5Preview()"></div>
+              <div class="field"><label>বস্তার হিসাবি ওজন (KG)</label><input type="number" step="0.1" id="b5Kg" value="80" readonly><div class="sub">প্রতি বস্তা 80 KG ধরে হিসাব হবে</div></div>
               <div class="field"><label>বস্তার মোট বিল + খরচ (₹)</label><input type="number" step="0.01" id="b5Cost" value="${bs.baleTotalCost}" oninput="liveBale5Preview()"></div>
               <div class="field"><label>SUPER DELUXE (42) @₹134.15 পিস</label><input type="number" id="b5Q1" value="${bs.q_sd42}" min="0" oninput="liveBale5Preview()"></div>
               <div class="field"><label>PREMIUM 78 (42) @₹124.25 পিস</label><input type="number" id="b5Q2" value="${bs.q_p78_42}" min="0" oninput="liveBale5Preview()"></div>
@@ -3916,7 +4065,8 @@
 
     function renderBale5ResultHTML(r) {
       return `
-        <div><b>প্রতি পিস খরচ:</b> 38 সাইজ <b>${money(r.cost38)}</b> · 42 সাইজ <b>${money(r.cost42)}</b> | <b>মোট পিস:</b> ${r.totalPcs} pcs (${r.total42}টি 42 + ${r.total38}টি 38) | <b>কাপড় ব্যবহৃত:</b> ${r.usedKg.toFixed(2)} কেজি (বাকি: ${r.diffKg.toFixed(2)} কেজি)</div>
+        <div><b>আনুমানিক গড় প্রতি পিস খরচ:</b> 38 সাইজ <b>${money(r.cost38)}</b> · 42 সাইজ <b>${money(r.cost42)}</b> | <b>মোট পিস:</b> ${r.totalPcs} pcs (${r.total42}টি 42 + ${r.total38}টি 38)</div>
+        <div class="sub" style="margin-top:5px">বস্তার 80 KG হিসাবি ওজন ধরা হয়েছে। প্রতি সাইজে প্রকৃত KG ব্যবহার/অবশিষ্ট KG মাপা হয়নি; তাই বেলের মোট ক্রয়মূল্য গণনা করা পিসে সমানভাবে ভাগ করে আনুমানিক খরচ দেখানো হচ্ছে।</div>
         <div style="margin-top:8px"><b>ব্যাচের মোট তৈরি খরচ:</b> ${money(r.totalProdCost)} · <b>5 কোয়ালিটির মোট বিক্রয় মূল্য:</b> <b>${money(r.totalSellVal)}</b> · <b>নিট লাভ:</b> <span class="pill ${r.netProfit >= 0 ? '' : 'red'}">${money(r.netProfit)} (${r.markupPct.toFixed(1)}%)</span></div>
       `;
     }
@@ -3925,7 +4075,7 @@
       const box = document.getElementById('bale5LiveBox');
       if (!box) return;
       const cur = {
-        baleKg: parseFloat(document.getElementById('b5Kg')?.value || 80),
+        baleKg: 80,
         baleTotalCost: parseFloat(document.getElementById('b5Cost')?.value || 39110),
         kgPerPc38: 0.18,
         kgPerPc42: 0.20,
@@ -3942,7 +4092,7 @@
       e.preventDefault();
       state.baleQualitySplit = {
         ...(state.baleQualitySplit || INITIAL_DATA.baleQualitySplit),
-        baleKg: parseFloat(document.getElementById('b5Kg').value || 80),
+        baleKg: 80,
         baleTotalCost: parseFloat(document.getElementById('b5Cost').value || 39110),
         q_sd42: parseInt(document.getElementById('b5Q1').value || 0, 10),
         q_p78_42: parseInt(document.getElementById('b5Q2').value || 0, 10),
@@ -4090,15 +4240,16 @@
         totalTargetCost += cVal;
         totalTargetValue8Pct += (cVal * 1.08);
 
+        const qDisplayName = `${(String(q.name || '').match(/8052|78|70/) || ['—'])[0]} ${q.customName || String(q.name || '').replace(/\s*\((8052|78|70)\)\s*—?\s*(38|42)?/i, '').replace(/\s+—\s*(38|42)$/i, '').trim()} — ${q.size || ''}`;
         if (profPc < 0) {
           qualityAlerts.push({
             level: 'ERR',
-            title: `লস হচ্ছে: ${q.name} (খরচ ${money(totPc)} বনাম বিক্রি ${money(sellPc)} → প্রতি পিসে ${money(profPc)} লস)`
+            title: `লস হচ্ছে: ${qDisplayName} (খরচ ${money(totPc)} বনাম বিক্রি ${money(sellPc)} → প্রতি পিসে ${money(profPc)} লস)`
           });
         } else if (markupPct < 5.0) {
           qualityAlerts.push({
             level: 'WARN',
-            title: `মার্জিন 5%-এর নিচে: ${q.name} (লাভ ${markupPct.toFixed(1)}% / ${money(profDz)}/ডজন · 8% লাভে সঠিক দর হওয়া উচিত ${money(totPc * 1.08)}/পিস)`
+            title: `মার্জিন 5%-এর নিচে: ${qDisplayName} (লাভ ${markupPct.toFixed(1)}% / ${money(profDz)}/ডজন · 8% লাভে সঠিক দর হওয়া উচিত ${money(totPc * 1.08)}/পিস)`
           });
         }
       }
@@ -4287,13 +4438,14 @@
 
     window.openEditQualityPricesModal = () => {
       const list = state.qualityCostMaster || [];
-      openModal('5 কোয়ালিটির স্ট্যান্ডার্ড দর ও বিক্রয় দর আপডেট (v35)', `
+      openModal('কোয়ালিটি নম্বর, নাম ও দর আপডেট (v38)', `
         <form onsubmit="saveQualityPricesForm(event)">
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>কোয়ালিটি</th>
+                  <th>কোয়ালিটি নম্বর</th>
+                  <th>কোয়ালিটির নাম</th>
                   <th>কাপড় দর (₹/মি.)</th>
                   <th>বিক্রয় দর (₹/পিস)</th>
                 </tr>
@@ -4301,7 +4453,8 @@
               <tbody>
                 ${list.map((q, idx) => `
                   <tr>
-                    <td><b>${esc(q.name)}</b></td>
+                    <td><b>${(String(q.name || '').match(/8052|78|70/) || ['—'])[0]}</b></td>
+                    <td><input name="qname_${idx}" value="${esc(q.customName || String(q.name || '').replace(/\s*\((8052|78|70)\)\s*—?\s*(38|42)?/i, '').replace(/\s+—\s*(38|42)$/i, '').trim())}" placeholder="কোয়ালিটির নাম" required></td>
                     <td><input type="number" step="0.01" name="rate_${idx}" value="${Number(q.stdFabricRateM || 0)}" required></td>
                     <td><input type="number" step="0.01" name="sell_${idx}" value="${Number(q.sellPrice || 0)}" required></td>
                   </tr>
@@ -4320,10 +4473,11 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       (state.qualityCostMaster || []).forEach((q, idx) => {
+        q.customName = String(fd.get('qname_' + idx) || '').trim();
         q.stdFabricRateM = parseFloat(fd.get('rate_' + idx) || q.stdFabricRateM || 0);
         q.sellPrice = parseFloat(fd.get('sell_' + idx) || q.sellPrice || 0);
       });
-      saveState(); closeModal(); render(); toast('কোয়ালিটির স্ট্যান্ডার্ড ও বিক্রয় দর আপডেট হয়েছে (v35)!');
+      saveState(); closeModal(); render(); toast('কোয়ালিটির নাম ও দর আপডেট হয়েছে (v38)!');
     };
 
     function render() {
